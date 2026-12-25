@@ -1,0 +1,1603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>AeroLab | Marco Mejía</title>
+
+<style>
+
+:root {
+    --bg: #101112;
+    --surface: #191a1c;
+    --surface2: #232426;
+    --gold: #c6a477;
+    --ivory: #f3efe7;
+    --silver: #bfc3c7;
+    --muted: #a6a5a1;
+    --border: #393735;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: "Segoe UI",Arial,sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+header {
+    border-bottom: 1px solid var(--border);
+    background: #151617;
+}
+
+.container {
+    width: min(1350px,94%);
+    margin: auto;
+}
+
+nav {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--ivory);
+    font-weight: 700;
+    font-size: 24px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.intro {
+    padding: 45px 0 30px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font: 12px Consolas,monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(45px,7vw,78px);
+    letter-spacing: -3px;
+    line-height: 1;
+    margin: 18px 0;
+}
+
+h1 span {
+    color: var(--gold);
+}
+
+p {
+    color: var(--muted);
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 310px minmax(0,1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.panel-title {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border);
+    color: var(--gold);
+    font: 12px Consolas,monospace;
+    letter-spacing: 1.5px;
+}
+
+.panel-content {
+    padding: 20px;
+}
+
+.control {
+    margin-bottom: 23px;
+}
+
+.control-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.control-label output {
+    color: var(--gold);
+    font-family: Consolas,monospace;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--gold);
+    cursor: pointer;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg);
+    color: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font: inherit;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 11px 15px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--ivory);
+    border-radius: 5px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.primary {
+    background: var(--gold);
+    color: var(--bg);
+    border-color: var(--gold);
+    font-weight: 600;
+}
+
+.primary:hover {
+    background: #e0c49d;
+    color: var(--bg);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.visualizations {
+    display: grid;
+    gap: 20px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+}
+
+#flow {
+    height: 380px;
+}
+
+.canvas-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+}
+
+.metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.metric small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.metric strong {
+    color: var(--gold);
+    font: 25px Consolas,monospace;
+}
+
+.metric p {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.graphs {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.graphs canvas {
+    height: 260px;
+}
+
+#warning {
+    border: 1px solid #c6a47755;
+    background: #c6a4770a;
+    color: var(--gold);
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.documentation {
+    padding: 55px 0;
+}
+
+.documentation h2 {
+    font-size: 35px;
+    letter-spacing: -1px;
+}
+
+.documentation h3 {
+    margin-top: 25px;
+}
+
+.documentation p,
+.documentation li {
+    color: var(--muted);
+}
+
+.equation {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 5px;
+    padding: 18px;
+    color: var(--gold);
+    font-family: Consolas,monospace;
+    overflow-wrap: anywhere;
+}
+
+.documentation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width:900px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    .metrics {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .graphs,
+    .documentation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #flow {
+        height: 300px;
+    }
+
+    .metric {
+        padding: 15px;
+    }
+
+    .metric strong {
+        font-size: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="container">
+        <a href="index.html" class="logo">
+            MM<span>.</span> / AeroLab
+        </a>
+
+        <a href="index.html">← Portfolio</a>
+    </nav>
+</header>
+
+<main class="container">
+
+<section class="intro">
+
+    <p class="eyebrow">
+        Computational Engineering / Project 01
+    </p>
+
+    <h1>AeroLab<span>.</span></h1>
+
+    <p>
+        Interactive NACA airfoil geometry and educational
+        aerodynamic performance modeling.
+    </p>
+
+    <p class="eyebrow">
+        Version 1.0 / Educational Prototype / Not CFD
+    </p>
+
+</section>
+
+<div class="dashboard">
+
+    <!-- INPUT CONTROLS -->
+
+    <aside class="panel">
+
+        <div class="panel-title">
+            01 / SIMULATION PARAMETERS
+        </div>
+
+        <div class="panel-content">
+
+            <label for="preset">Airfoil Preset</label>
+
+            <select id="preset">
+                <option value="2412">NACA 2412</option>
+                <option value="0012">NACA 0012</option>
+                <option value="4412">NACA 4412</option>
+                <option value="2309">NACA 2309</option>
+                <option value="0018">NACA 0018</option>
+                <option value="custom">Custom Airfoil</option>
+            </select>
+
+            <div class="control">
+                <div class="control-label">
+                    <label for="alpha">Angle of Attack</label>
+                    <output id="alpha-out">5°</output>
+                </div>
+
+                <input id="alpha" type="range"
+                min="-25" max="25" step="0.5" value="5">
+            </div>
+
+            <div class="control">
+                <div class="control-label">
+                    <label for="speed">Airspeed</label>
+                    <output id="speed-out">30 m/s</output>
+                </div>
+
+                <input id="speed" type="range"
+                min="5" max="80" step="1" value="30">
+            </div>
+
+            <div class="control">
+                <div class="control-label">
+                    <label for="camber">Maximum Camber</label>
+                    <output id="camber-out">2%</output>
+                </div>
+
+                <input id="camber" type="range"
+                min="0" max="6" step="1" value="2">
+            </div>
+
+            <div class="control">
+                <div class="control-label">
+                    <label for="position">Camber Position</label>
+                    <output id="position-out">40%</output>
+                </div>
+
+                <input id="position" type="range"
+                min="10" max="80" step="10" value="40">
+            </div>
+
+            <div class="control">
+                <div class="control-label">
+                    <label for="thickness">Thickness</label>
+                    <output id="thickness-out">12%</output>
+                </div>
+
+                <input id="thickness" type="range"
+                min="6" max="24" step="1" value="12">
+            </div>
+
+            <div class="control">
+                <div class="control-label">
+                    <label for="chord">Chord Length</label>
+                    <output id="chord-out">200 mm</output>
+                </div>
+
+                <input id="chord" type="range"
+                min="50" max="500" step="10" value="200">
+            </div>
+
+            <div class="button-row">
+
+                <button id="reset" class="primary">
+                    Reset Parameters
+                </button>
+
+                <button id="export-geometry">
+                    Export Geometry CSV
+                </button>
+
+                <button id="export-results">
+                    Export Results CSV
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN VISUALIZATION -->
+
+    <div class="visualizations">
+
+        <div class="panel">
+
+            <div class="panel-title">
+                02 / AIRFOIL GEOMETRY & FLOW VISUALIZATION
+            </div>
+
+            <canvas id="flow"
+            aria-label="Illustrative airfoil flow visualization">
+            </canvas>
+
+            <div class="canvas-footer">
+
+                <span id="airfoil-label">NACA 2412</span>
+
+                <span>Illustrative streamlines — not CFD</span>
+
+                <button id="pause">
+                    Pause Flow
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- LIVE METRICS -->
+
+        <div class="metrics">
+
+            <div class="metric">
+                <small>Lift Coefficient — Estimated</small>
+                <strong id="cl">0.000</strong>
+                <p>Dimensionless</p>
+            </div>
+
+            <div class="metric">
+                <small>Drag Coefficient — Estimated</small>
+                <strong id="cd">0.0000</strong>
+                <p>Dimensionless</p>
+            </div>
+
+            <div class="metric">
+                <small>Reynolds Number</small>
+                <strong id="re">0</strong>
+                <p>Inertial / viscous effects</p>
+            </div>
+
+            <div class="metric">
+                <small>Dynamic Pressure</small>
+                <strong id="q">0 Pa</strong>
+                <p>Standard air density</p>
+            </div>
+
+            <div class="metric">
+                <small>Lift per Unit Span</small>
+                <strong id="lift">0 N/m</strong>
+                <p>Estimated section force</p>
+            </div>
+
+            <div class="metric">
+                <small>Drag per Unit Span</small>
+                <strong id="drag">0 N/m</strong>
+                <p>Estimated section force</p>
+            </div>
+
+            <div class="metric">
+                <small>Lift-to-Drag Ratio</small>
+                <strong id="ratio">0</strong>
+                <p>Estimated efficiency</p>
+            </div>
+
+            <div class="metric">
+                <small>Zero-Lift Angle</small>
+                <strong id="zero-lift">0°</strong>
+                <p>Thin-airfoil approximation</p>
+            </div>
+
+            <div class="metric">
+                <small>Flow Regime</small>
+                <strong id="regime">Attached*</strong>
+                <p>Assumed model regime</p>
+            </div>
+
+        </div>
+
+        <div id="warning" hidden>
+            Outside the assumed attached-flow range.
+            Post-stall behavior is illustrative and has not
+            been validated against experimental data.
+        </div>
+
+        <!-- GRAPHS -->
+
+        <div class="graphs">
+
+            <div class="panel">
+                <div class="panel-title">
+                    03 / ESTIMATED LIFT CURVE
+                </div>
+
+                <canvas id="lift-graph"
+                aria-label="Estimated lift coefficient versus angle of attack">
+                </canvas>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">
+                    04 / ESTIMATED DRAG CURVE
+                </div>
+
+                <canvas id="drag-graph"
+                aria-label="Estimated drag coefficient versus angle of attack">
+                </canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ENGINEERING DOCUMENTATION -->
+
+<section class="documentation">
+
+    <p class="eyebrow">05 / Engineering Documentation</p>
+
+    <h2>Mathematical Model</h2>
+
+    <div class="documentation-grid">
+
+        <article class="panel panel-content">
+
+            <h3>Airfoil Geometry</h3>
+
+            <p>
+                NACA four-digit geometry is generated from
+                maximum camber, camber position and thickness.
+                Cosine spacing increases the coordinate
+                resolution near the leading and trailing edges.
+            </p>
+
+            <div class="equation">
+                yt = 5t(0.2969√x − 0.1260x
+                − 0.3516x² + 0.2843x³ − 0.1036x⁴)
+            </div>
+
+            <p>
+                Coordinates are normalized by chord length.
+                The final coefficient produces a closed
+                trailing-edge geometry.
+            </p>
+
+        </article>
+
+        <article class="panel panel-content">
+
+            <h3>Reynolds Number</h3>
+
+            <div class="equation">
+                Re = ρVc / μ
+            </div>
+
+            <p>
+                The calculation uses standard reference
+                air density of 1.225 kg/m³ and dynamic
+                viscosity of 1.81 × 10⁻⁵ Pa·s.
+            </p>
+
+            <h3>Dynamic Pressure</h3>
+
+            <div class="equation">
+                q = ½ρV²
+            </div>
+
+        </article>
+
+        <article class="panel panel-content">
+
+            <h3>Lift Model</h3>
+
+            <div class="equation">
+                CL = 2π(α − α₀)
+            </div>
+
+            <p>
+                Thin-airfoil theory provides an approximate
+                lift slope under attached-flow conditions.
+                Angles in the equation are measured in radians.
+            </p>
+
+            <p>
+                The zero-lift angle is estimated through
+                numerical integration of the camber-line slope.
+                A heuristic attenuation is applied beyond an
+                assumed effective angle of 14 degrees.
+            </p>
+
+        </article>
+
+        <article class="panel panel-content">
+
+            <h3>Drag Model</h3>
+
+            <div class="equation">
+                CD ≈ 0.012 + 0.015CL²
+            </div>
+
+            <p>
+                This is an assumed educational drag model,
+                not a measured airfoil drag polar. An additional
+                penalty is applied outside the assumed
+                attached-flow range.
+            </p>
+
+            <div class="equation">
+                L′ = q c CL
+                <br>
+                D′ = q c CD
+            </div>
+
+            <p>
+                Forces are expressed per unit span rather
+                than for a complete finite wing.
+            </p>
+
+        </article>
+
+    </div>
+
+    <h2>Validation & Limitations</h2>
+
+    <article class="panel panel-content">
+
+        <h3>Current Limitations</h3>
+
+        <ul>
+            <li>
+                The flow visualization is decorative and does
+                not solve the Navier–Stokes equations.
+            </li>
+
+            <li>
+                Lift and drag predictions are not
+                experimentally validated.
+            </li>
+
+            <li>
+                Stall behavior is an assumed approximation.
+            </li>
+
+            <li>
+                Thickness and Reynolds number are not yet
+                coupled to the coefficient model.
+            </li>
+
+            <li>
+                Three-dimensional wing effects, compressibility
+                and boundary-layer transition are not modeled.
+            </li>
+        </ul>
+
+        <h3>Planned Validation</h3>
+
+        <ol>
+            <li>
+                Compare generated geometry against published
+                NACA coordinate data.
+            </li>
+
+            <li>
+                Confirm that symmetric airfoils produce a
+                zero-lift angle near zero degrees.
+            </li>
+
+            <li>
+                Compare attached-flow lift predictions against
+                published wind-tunnel measurements at matching
+                Reynolds numbers.
+            </li>
+
+            <li>
+                Quantify prediction error using residuals and
+                root-mean-square error.
+            </li>
+
+            <li>
+                Replace assumed drag and stall relationships
+                with validated experimental data.
+            </li>
+
+            <li>
+                Develop a corresponding Fusion 360 airfoil
+                model and dimensioned engineering drawing.
+            </li>
+        </ol>
+
+    </article>
+
+</section>
+
+<footer>
+    AeroLab · Marco Mejía · Educational Engineering Prototype
+</footer>
+
+</main>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const rho = 1.225;
+const mu = 1.81e-5;
+
+const fields = [
+    "alpha",
+    "speed",
+    "camber",
+    "position",
+    "thickness",
+    "chord"
+];
+
+const defaults = {
+    alpha: 5,
+    speed: 30,
+    camber: 2,
+    position: 40,
+    thickness: 12,
+    chord: 200
+};
+
+let state = {};
+let geometry = {};
+let result = {};
+
+let moving = !matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+let time = 0;
+
+// READ INPUT PARAMETERS
+
+function readState() {
+
+    const s = {};
+
+    fields.forEach(name => {
+        s[name] = Number($(name).value);
+    });
+
+    s.m = s.camber / 100;
+    s.p = s.position / 100;
+    s.t = s.thickness / 100;
+    s.c = s.chord / 1000;
+
+    s.code =
+        String(s.camber) +
+        String(s.camber === 0 ? 0 : s.position / 10) +
+        String(s.thickness).padStart(2,"0");
+
+    return s;
+}
+
+// NACA CAMBER LINE
+
+function camberLine(x,s) {
+
+    if (s.m === 0) return 0;
+
+    return x < s.p
+        ? s.m / s.p**2 * (2*s.p*x-x*x)
+        : s.m / (1-s.p)**2 *
+            (1-2*s.p+2*s.p*x-x*x);
+}
+
+function camberSlope(x,s) {
+
+    if (s.m === 0) return 0;
+
+    return x < s.p
+        ? 2*s.m/s.p**2*(s.p-x)
+        : 2*s.m/(1-s.p)**2*(s.p-x);
+}
+
+// GENERATE AIRFOIL GEOMETRY
+
+function generateGeometry(s) {
+
+    const upper = [];
+    const lower = [];
+    const mean = [];
+
+    for (let i=0;i<=160;i++) {
+
+        const x =
+            (1-Math.cos(Math.PI*i/160))/2;
+
+        const yt = 5*s.t*(
+            0.2969*Math.sqrt(x)
+            -0.1260*x
+            -0.3516*x**2
+            +0.2843*x**3
+            -0.1036*x**4
+        );
+
+        const yc = camberLine(x,s);
+
+        const theta = Math.atan(camberSlope(x,s));
+
+        upper.push({
+            x: x-yt*Math.sin(theta),
+            y: yc+yt*Math.cos(theta)
+        });
+
+        lower.push({
+            x: x+yt*Math.sin(theta),
+            y: yc-yt*Math.cos(theta)
+        });
+
+        mean.push({x,y:yc});
+    }
+
+    return {upper,lower,mean};
+}
+
+// THIN-AIRFOIL ZERO-LIFT ANGLE
+
+function zeroLiftAngle(s) {
+
+    const n = 600;
+
+    let integral = 0;
+
+    for (let i=0;i<n;i++) {
+
+        const theta = (i+0.5)*Math.PI/n;
+
+        const x = (1-Math.cos(theta))/2;
+
+        integral += camberSlope(x,s) *
+            (1-Math.cos(theta))/n;
+    }
+
+    return integral;
+}
+
+// APPROXIMATE AERODYNAMIC MODEL
+
+function coefficients(angle,s) {
+
+    const alpha0 = s.alpha0;
+
+    const effective = angle*Math.PI/180-alpha0;
+
+    const effectiveDegrees = effective*180/Math.PI;
+
+    const excess = Math.max(
+        0,Math.abs(effectiveDegrees)-14
+    );
+
+    const cl = 2*Math.PI*effective *
+        Math.exp(-(excess/10)**2);
+
+    const cd = 0.012 +
+        0.015*cl*cl +
+        0.0008*excess*excess;
+
+    return {
+        cl,
+        cd,
+        effectiveDegrees,
+        stalled: excess > 0
+    };
+}
+
+function calculate(s) {
+
+    const polar = coefficients(s.alpha,s);
+
+    const q = 0.5*rho*s.speed*s.speed;
+
+    const re = rho*s.speed*s.c/mu;
+
+    return {
+        ...polar,
+        q,
+        re,
+        lift: q*s.c*polar.cl,
+        drag: q*s.c*polar.cd,
+        ratio: polar.cl/polar.cd
+    };
+}
+
+// UPDATE DASHBOARD
+
+function update() {
+
+    state = readState();
+
+    state.alpha0 = zeroLiftAngle(state);
+
+    geometry = generateGeometry(state);
+
+    result = calculate(state);
+
+    $("alpha-out").textContent = state.alpha+"°";
+    $("speed-out").textContent = state.speed+" m/s";
+    $("camber-out").textContent = state.camber+"%";
+    $("position-out").textContent = state.position+"%";
+    $("thickness-out").textContent = state.thickness+"%";
+    $("chord-out").textContent = state.chord+" mm";
+
+    $("position").disabled = state.camber === 0;
+
+    $("airfoil-label").textContent =
+        "NACA "+state.code;
+
+    $("cl").textContent = result.cl.toFixed(3);
+    $("cd").textContent = result.cd.toFixed(4);
+
+    $("re").textContent =
+        Math.round(result.re).toLocaleString("en-US");
+
+    $("q").textContent = result.q.toFixed(1)+" Pa";
+
+    $("lift").textContent =
+        result.lift.toFixed(2)+" N/m";
+
+    $("drag").textContent =
+        result.drag.toFixed(2)+" N/m";
+
+    $("ratio").textContent =
+        result.ratio.toFixed(2);
+
+    $("zero-lift").textContent =
+        (state.alpha0*180/Math.PI).toFixed(2)+"°";
+
+    $("regime").textContent =
+        result.stalled ? "Post-stall*" : "Attached*";
+
+    $("warning").hidden = !result.stalled;
+
+    drawFlow();
+    drawGraph("lift-graph","cl");
+    drawGraph("drag-graph","cd");
+}
+
+// CANVAS RESOLUTION
+
+function canvasContext(id) {
+
+    const canvas = $(id);
+
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+
+    const dpr = Math.min(devicePixelRatio,2);
+
+    const pixelWidth = Math.round(w*dpr);
+    const pixelHeight = Math.round(h*dpr);
+
+    if (canvas.width !== pixelWidth ||
+        canvas.height !== pixelHeight) {
+
+        canvas.width = pixelWidth;
+        canvas.height = pixelHeight;
+    }
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    return {ctx,w,h};
+}
+
+// DECORATIVE FLOW VISUALIZATION
+
+function drawFlow() {
+
+    const {ctx,w,h} = canvasContext("flow");
+
+    if (!w || !h || !geometry.upper) return;
+
+    ctx.fillStyle = "#131415";
+    ctx.fillRect(0,0,w,h);
+
+    // ENGINEERING GRID
+
+    ctx.strokeStyle = "#ffffff0b";
+    ctx.lineWidth = 1;
+
+    for (let x=0;x<w;x+=25) {
+        ctx.beginPath();
+        ctx.moveTo(x,0);
+        ctx.lineTo(x,h);
+        ctx.stroke();
+    }
+
+    for (let y=0;y<h;y+=25) {
+        ctx.beginPath();
+        ctx.moveTo(0,y);
+        ctx.lineTo(w,y);
+        ctx.stroke();
+    }
+
+    const cx = w*0.5;
+    const cy = h*0.5;
+
+    const scale = Math.min(w*0.52,h*0.9);
+
+    const angle = state.alpha*Math.PI/180;
+
+    function transform(point) {
+
+        const x = (point.x-0.5)*scale;
+        const y = -point.y*scale;
+
+        return {
+            x:cx+x*Math.cos(angle)-y*Math.sin(angle),
+            y:cy+x*Math.sin(angle)+y*Math.cos(angle)
+        };
+    }
+
+    // ILLUSTRATIVE STREAMLINES
+
+    function flowY(x,offset) {
+
+        const normalized = (x-cx)/scale;
+
+        const envelope =
+            Math.exp(-normalized*normalized*4);
+
+        const direction = offset < 0 ? -1 : 1;
+
+        const thicknessEffect =
+            scale*state.t*0.65;
+
+        const angleEffect =
+            state.alpha*scale/180;
+
+        return cy+offset+
+            direction*envelope*thicknessEffect+
+            envelope*angleEffect*0.7+
+            Math.max(0,normalized)*angleEffect*0.5;
+    }
+
+    for (let i=-8;i<=8;i++) {
+
+        if (i===0) continue;
+
+        const offset = i*h/19;
+
+        ctx.beginPath();
+
+        ctx.strokeStyle = "#c6a47760";
+        ctx.lineWidth = 1;
+
+        for (let x=0;x<=w;x+=4) {
+
+            const y = flowY(x,offset);
+
+            if (x===0) ctx.moveTo(x,y);
+            else ctx.lineTo(x,y);
+        }
+
+        ctx.stroke();
+
+        for (let j=0;j<6;j++) {
+
+            const x = (
+                j*w/6+
+                time*state.speed*2+
+                i*17
+            )%w;
+
+            const y = flowY(x,offset);
+
+            ctx.beginPath();
+            ctx.fillStyle = "#e0c49d";
+            ctx.arc(x,y,1.7,0,Math.PI*2);
+            ctx.fill();
+        }
+    }
+
+    // AIRFOIL PROFILE
+
+    const outline = [
+        ...geometry.upper,
+        ...geometry.lower.slice().reverse()
+    ];
+
+    ctx.beginPath();
+
+    outline.forEach((point,i) => {
+
+        const p = transform(point);
+
+        if (i===0) ctx.moveTo(p.x,p.y);
+        else ctx.lineTo(p.x,p.y);
+    });
+
+    ctx.closePath();
+
+    const gradient = ctx.createLinearGradient(
+        0,cy-40,0,cy+40
+    );
+
+    gradient.addColorStop(0,"#f3efe7");
+    gradient.addColorStop(0.5,"#bfc3c7");
+    gradient.addColorStop(1,"#62666a");
+
+    ctx.fillStyle = gradient;
+    ctx.fill();
+
+    ctx.strokeStyle = "#e0c49d";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // CAMBER LINE
+
+    ctx.beginPath();
+    ctx.setLineDash([5,4]);
+
+    geometry.mean.forEach((point,i) => {
+
+        const p = transform(point);
+
+        if (i===0) ctx.moveTo(p.x,p.y);
+        else ctx.lineTo(p.x,p.y);
+    });
+
+    ctx.strokeStyle = "#665039";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // CHORD LINE
+
+    const leading = transform({x:0,y:0});
+    const trailing = transform({x:1,y:0});
+
+    ctx.beginPath();
+    ctx.moveTo(leading.x,leading.y);
+    ctx.lineTo(trailing.x,trailing.y);
+    ctx.strokeStyle = "#333333";
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    // LABELS
+
+    ctx.font = "12px Consolas,monospace";
+    ctx.fillStyle = "#c6a477";
+
+    ctx.fillText("NACA "+state.code,16,24);
+
+    ctx.fillStyle = "#bfc3c7";
+
+    ctx.fillText(
+        "V = "+state.speed+" m/s",
+        16,44
+    );
+
+    ctx.fillText(
+        "α = "+state.alpha+"°",
+        16,64
+    );
+
+    ctx.fillText(
+        "ILLUSTRATIVE FLOW",
+        16,h-18
+    );
+
+    // FORCE INDICATORS
+
+    const liftLength = Math.max(
+        -h*0.22,
+        Math.min(h*0.22,result.cl*35)
+    );
+
+    const dragLength = Math.min(
+        w*0.12,result.cd*400
+    );
+
+    arrow(cx,cy,cx,cy-liftLength,"#c6a477");
+    arrow(cx,cy,cx+dragLength,cy,"#a6a5a1");
+
+    function arrow(x1,y1,x2,y2,color) {
+
+        if (Math.hypot(x2-x1,y2-y1)<3) return;
+
+        const a = Math.atan2(y2-y1,x2-x1);
+
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+
+        ctx.beginPath();
+        ctx.moveTo(x1,y1);
+        ctx.lineTo(x2,y2);
+        ctx.lineTo(
+            x2-8*Math.cos(a-0.5),
+            y2-8*Math.sin(a-0.5)
+        );
+
+        ctx.moveTo(x2,y2);
+        ctx.lineTo(
+            x2-8*Math.cos(a+0.5),
+            y2-8*Math.sin(a+0.5)
+        );
+
+        ctx.stroke();
+    }
+}
+
+// PERFORMANCE GRAPHS
+
+function drawGraph(id,key) {
+
+    const {ctx,w,h} = canvasContext(id);
+
+    if (!w || !h) return;
+
+    ctx.fillStyle = "#131415";
+    ctx.fillRect(0,0,w,h);
+
+    const margin = {
+        left:48,
+        right:18,
+        top:25,
+        bottom:40
+    };
+
+    const plotW = w-margin.left-margin.right;
+    const plotH = h-margin.top-margin.bottom;
+
+    const values = [];
+
+    for (let a=-25;a<=25;a+=0.25) {
+        values.push({
+            angle:a,
+            value:coefficients(a,state)[key]
+        });
+    }
+
+    let min = key==="cl" ? -2.5 : 0;
+    let max = key==="cl" ? 2.5 : 0.1;
+
+    values.forEach(point => {
+        min = Math.min(min,point.value);
+        max = Math.max(max,point.value);
+    });
+
+    const x = a =>
+        margin.left+(a+25)/50*plotW;
+
+    const y = v =>
+        margin.top+(max-v)/(max-min)*plotH;
+
+    ctx.font = "10px Consolas,monospace";
+
+    // HORIZONTAL GRID
+
+    for (let i=0;i<=5;i++) {
+
+        const value = min+(max-min)*i/5;
+
+        ctx.strokeStyle = "#ffffff16";
+
+        ctx.beginPath();
+        ctx.moveTo(margin.left,y(value));
+        ctx.lineTo(w-margin.right,y(value));
+        ctx.stroke();
+
+        ctx.fillStyle = "#a6a5a1";
+        ctx.textAlign = "right";
+
+        ctx.fillText(
+            value.toFixed(key==="cl"?1:2),
+            margin.left-7,y(value)+3
+        );
+    }
+
+    // ANGLE AXIS
+
+    for (let a=-20;a<=20;a+=10) {
+
+        ctx.strokeStyle = "#ffffff0d";
+
+        ctx.beginPath();
+        ctx.moveTo(x(a),margin.top);
+        ctx.lineTo(x(a),h-margin.bottom);
+        ctx.stroke();
+
+        ctx.fillStyle = "#a6a5a1";
+        ctx.textAlign = "center";
+
+        ctx.fillText(a+"°",x(a),h-23);
+    }
+
+    // CURVE
+
+    ctx.beginPath();
+
+    values.forEach((point,i) => {
+
+        if (i===0) {
+            ctx.moveTo(x(point.angle),y(point.value));
+        } else {
+            ctx.lineTo(x(point.angle),y(point.value));
+        }
+    });
+
+    ctx.strokeStyle = "#c6a477";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // CURRENT OPERATING POINT
+
+    ctx.setLineDash([4,4]);
+
+    ctx.beginPath();
+    ctx.moveTo(x(state.alpha),margin.top);
+    ctx.lineTo(x(state.alpha),h-margin.bottom);
+    ctx.strokeStyle = "#bfc3c7";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    ctx.beginPath();
+
+    ctx.arc(
+        x(state.alpha),
+        y(result[key]),
+        5,0,Math.PI*2
+    );
+
+    ctx.fillStyle = "#f3efe7";
+    ctx.fill();
+
+    ctx.fillStyle = "#c6a477";
+    ctx.textAlign = "left";
+
+    ctx.fillText(
+        key==="cl"?"CL":"CD",
+        margin.left,15
+    );
+
+    ctx.textAlign = "center";
+
+    ctx.fillText(
+        "Angle of attack",
+        margin.left+plotW/2,h-6
+    );
+}
+
+// CSV EXPORTS
+
+function downloadCSV(filename,rows) {
+
+    const csv = rows.map(row => row.join(",")).join("\n");
+
+    const blob = new Blob([csv],{
+        type:"text/csv;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = filename;
+
+    document.body.append(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+$("export-geometry").addEventListener("click",() => {
+
+    const rows = [
+        ["surface","x_over_c","y_over_c","x_mm","y_mm"]
+    ];
+
+    const surfaces = [
+        ["upper",geometry.upper],
+        ["lower",geometry.lower]
+    ];
+
+    surfaces.forEach(([name,points]) => {
+
+        points.forEach(point => {
+
+            rows.push([
+                name,
+                point.x.toFixed(8),
+                point.y.toFixed(8),
+                (point.x*state.chord).toFixed(5),
+                (point.y*state.chord).toFixed(5)
+            ]);
+        });
+    });
+
+    downloadCSV(
+        "NACA-"+state.code+"-geometry.csv",
+        rows
+    );
+});
+
+$("export-results").addEventListener("click",() => {
+
+    downloadCSV(
+        "AeroLab-NACA-"+state.code+"-results.csv",
+        [
+            ["Parameter","Value","Unit"],
+            ["Airfoil",state.code,""],
+            ["Angle of attack",state.alpha,"deg"],
+            ["Airspeed",state.speed,"m/s"],
+            ["Chord",state.chord,"mm"],
+            ["Air density",rho,"kg/m3"],
+            ["Dynamic viscosity",mu,"Pa s"],
+            ["Reynolds number",result.re,""],
+            ["Dynamic pressure",result.q,"Pa"],
+            ["Estimated CL",result.cl,""],
+            ["Estimated CD",result.cd,""],
+            ["Estimated lift per span",result.lift,"N/m"],
+            ["Estimated drag per span",result.drag,"N/m"],
+            ["Model","Educational approximation","Not validated"]
+        ]
+    );
+});
+
+// INPUT EVENTS
+
+fields.forEach(name => {
+
+    $(name).addEventListener("input",() => {
+
+        if (["camber","position","thickness"].includes(name)) {
+            $("preset").value = "custom";
+        }
+
+        update();
+    });
+});
+
+$("preset").addEventListener("change",() => {
+
+    const code = $("preset").value;
+
+    if (code==="custom") return;
+
+    $("camber").value = Number(code[0]);
+
+    $("position").value =
+        Number(code[1])===0 ? 40 : Number(code[1])*10;
+
+    $("thickness").value = Number(code.slice(2));
+
+    update();
+});
+
+$("reset").addEventListener("click",() => {
+
+    fields.forEach(name => {
+        $(name).value = defaults[name];
+    });
+
+    $("preset").value = "2412";
+
+    update();
+});
+
+$("pause").addEventListener("click",() => {
+
+    moving = !moving;
+
+    $("pause").textContent =
+        moving ? "Pause Flow" : "Resume Flow";
+});
+
+$("pause").textContent =
+    moving ? "Pause Flow" : "Resume Flow";
+
+window.addEventListener("resize",update);
+
+// ANIMATION LOOP
+
+let previous = performance.now();
+
+function animate(now) {
+
+    const dt = Math.min((now-previous)/1000,0.05);
+
+    previous = now;
+
+    if (moving && !document.hidden) {
+        time += dt;
+        drawFlow();
+    }
+
+    requestAnimationFrame(animate);
+}
+
+update();
+
+requestAnimationFrame(animate);
+
+</script>
+
+</body>
+</html>
