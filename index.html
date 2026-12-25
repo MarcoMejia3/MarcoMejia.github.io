@@ -1,21 +1,676 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Marco Mejía's mechanical engineering portfolio.
+          Mechanical design, aerodynamics, robotics and manufacturing.">
+
     <title>Marco Mejía | Engineering Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
 </head>
 
-<body>
-    <h1>Marco Mejía</h1>
+<body id="top">
 
-    <p>Incoming Mechanical Engineering Student</p>
-    <p>Rice University | Class of 2031</p>
+    <!-- NAVIGATION -->
 
-    <hr>
+    <header>
+        <nav class="navbar">
 
-    <h2>Engineering Portfolio</h2>
-    <p>Interactive engineering projects coming soon.</p>
+            <a href="#top" class="logo">
+                MM<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HOME -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    MECHANICAL ENGINEERING
+                </p>
+
+                <h1>
+                    Marco Mejía<span>.</span>
+                </h1>
+
+                <h2 class="subtitle">
+                    Incoming Rice University Student
+                </h2>
+
+                <p class="class-year">
+                    Class of 2031 · QuestBridge Scholar
+                </p>
+
+                <p class="description">
+                    I design mechanical systems, build competition
+                    robots and explore how engineering principles
+                    translate into physical designs.
+                </p>
+
+                <p class="description">
+                    Currently developing an interactive airfoil
+                    simulator and expanding my experience in CAD,
+                    aerodynamics and manufacturing.
+                </p>
+
+                <div class="buttons">
+
+                    <a href="#projects" class="primary-button">
+                        Explore Projects ↓
+                    </a>
+
+                    <a href="https://github.com/MarcoMejia3"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="secondary-button">
+                        GitHub ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- ENGINEERING ILLUSTRATION -->
+
+            <div class="blueprint">
+
+                <div class="blueprint-header">
+                    <span>FIG. 01</span>
+                    <span>AIRFOIL GEOMETRY</span>
+                </div>
+
+                <svg viewBox="0 0 540 330"
+                     role="img"
+                     aria-label="Concept illustration of a wing section">
+
+                    <defs>
+
+                        <linearGradient id="skin"
+                                        x2="0.2"
+                                        y2="1">
+
+                            <stop stop-color="#64e6e2"
+                                  stop-opacity=".65"/>
+
+                            <stop offset="1"
+                                  stop-color="#0875bb"
+                                  stop-opacity=".25"/>
+
+                        </linearGradient>
+
+                        <path id="rib"
+                              d="M55 203
+                              C55 181 113 169 189 174
+                              Q270 181 388 203
+                              Q230 210 150 217
+                              C100 220 55 215 55 203Z"/>
+
+                    </defs>
+
+                    <g stroke="#65edda" fill="none">
+
+                        <path fill="url(#skin)"
+                              d="M55 203
+                              L150 99
+                              C150 77 208 65 284 70
+                              Q365 77 483 99
+                              L388 203
+                              Q270 181 189 174
+                              C113 169 55 181 55 203"/>
+
+                        <g opacity=".5">
+
+                            <use href="#rib" x="95" y="-104"/>
+                            <use href="#rib" x="76" y="-83.2"/>
+                            <use href="#rib" x="57" y="-62.4"/>
+                            <use href="#rib" x="38" y="-41.6"/>
+                            <use href="#rib" x="19" y="-20.8"/>
+
+                            <path d="
+                                M76 186l95 -104
+                                M124 176l95 -104
+                                M189 174l95 -104
+                                M266 184l95 -104
+                                M330 193l95 -104"/>
+
+                        </g>
+
+                        <use href="#rib"
+                             fill="#10354a"
+                             stroke-width="2"/>
+
+                        <path stroke-dasharray="6 5"
+                              d="M43 203H402"/>
+
+                        <path d="
+                            M55 224V262
+                            M388 216V262
+                            M55 252H388
+                            M62 248l-7 4 7 4
+                            M381 248l7 4 -7 4"/>
+
+                    </g>
+
+                    <text x="221"
+                          y="280"
+                          text-anchor="middle"
+                          fill="#a7bbce"
+                          font-family="monospace"
+                          font-size="14">
+
+                        200 mm
+
+                    </text>
+
+                </svg>
+
+                <div class="blueprint-footer">
+                    NACA 2412 / CONCEPT SKETCH
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECTS -->
+
+        <section id="projects" class="content-section">
+
+            <p class="eyebrow">
+                01 / ENGINEERING PROJECTS
+            </p>
+
+            <h2 class="section-title">
+                Selected Projects<span>.</span>
+            </h2>
+
+            <div class="featured-project">
+
+                <div class="project-info">
+
+                    <div class="status">
+                        <div class="status-dot"></div>
+                        IN DEVELOPMENT
+                    </div>
+
+                    <h3>AeroLab</h3>
+
+                    <h4>
+                        Interactive Airfoil &amp; Wind-Tunnel Simulator
+                    </h4>
+
+                    <p>
+                        A browser-based engineering project exploring
+                        the relationships between airfoil geometry,
+                        angle of attack, airflow velocity and
+                        aerodynamic performance.
+                    </p>
+
+                    <p>
+                        The project will connect mathematical modeling
+                        with a corresponding Fusion 360 wing section
+                        and manufacturing drawing.
+                    </p>
+
+                    <div class="tags">
+                        <span>JavaScript</span>
+                        <span>Aerodynamics</span>
+                        <span>Fusion 360</span>
+                        <span>Calculus</span>
+                    </div>
+
+                    <details>
+
+                        <summary>
+                            View engineering objectives
+                        </summary>
+
+                        <ul>
+                            <li>Generate NACA four-digit airfoils.</li>
+                            <li>Calculate Reynolds number.</li>
+                            <li>Estimate lift and drag coefficients.</li>
+                            <li>Visualize airflow and stall behavior.</li>
+                            <li>Compare predictions with published data.</li>
+                            <li>Create a corresponding CAD model.</li>
+                            <li>Produce a dimensioned technical drawing.</li>
+                        </ul>
+
+                    </details>
+
+                </div>
+
+                <div class="project-specs">
+
+                    <p class="eyebrow">
+                        DESIGN PARAMETERS
+                    </p>
+
+                    <div class="spec">
+                        <span>Airfoil</span>
+                        <strong>NACA 2412</strong>
+                    </div>
+
+                    <div class="spec">
+                        <span>Chord Length</span>
+                        <strong>200 mm</strong>
+                    </div>
+
+                    <div class="spec">
+                        <span>Maximum Camber</span>
+                        <strong>2%</strong>
+                    </div>
+
+                    <div class="spec">
+                        <span>Camber Position</span>
+                        <strong>40%</strong>
+                    </div>
+
+                    <div class="spec">
+                        <span>Thickness</span>
+                        <strong>12%</strong>
+                    </div>
+
+                    <div class="spec">
+                        <span>Reference Airspeed</span>
+                        <strong>30 m/s</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- OTHER CAD PROJECTS -->
+
+            <div class="project-grid">
+
+                <article class="project-card">
+
+                    <p class="project-number">CAD / 01</p>
+
+                    <h3>Two-Stage Gearbox</h3>
+
+                    <p>
+                        A mechanical transmission design exploring
+                        gear reduction, shaft placement and component
+                        packaging within a compact assembly.
+                    </p>
+
+                    <div class="tags">
+                        <span>Fusion 360</span>
+                        <span>Machine Design</span>
+                    </div>
+
+                </article>
+
+                <article class="project-card">
+
+                    <p class="project-number">CAD / 02</p>
+
+                    <h3>Swerve Drive Chassis</h3>
+
+                    <p>
+                        A competition robotics chassis design exploring
+                        drivetrain integration, structural layout and
+                        mechanical clearances.
+                    </p>
+
+                    <div class="tags">
+                        <span>Robotics</span>
+                        <span>Assemblies</span>
+                    </div>
+
+                </article>
+
+                <article class="project-card">
+
+                    <p class="project-number">CAD / 03</p>
+
+                    <h3>Rack &amp; Pinion</h3>
+
+                    <p>
+                        A mechanical design study demonstrating
+                        the conversion of rotational motion into
+                        controlled linear displacement.
+                    </p>
+
+                    <div class="tags">
+                        <span>Mechanisms</span>
+                        <span>Kinematics</span>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- EXPERIENCE -->
+
+        <section id="experience" class="content-section">
+
+            <p class="eyebrow">
+                02 / PROFESSIONAL BACKGROUND
+            </p>
+
+            <h2 class="section-title">
+                Experience<span>.</span>
+            </h2>
+
+            <article class="experience-item">
+
+                <div class="experience-heading">
+
+                    <h3>FIRST Robotics</h3>
+
+                    <p>Team 7652</p>
+
+                    <p class="location">
+                        Miami Beach, FL
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h4>Vice President &amp; Head of Design</h4>
+
+                    <ul>
+                        <li>
+                            Lead mechanical design and CAD development
+                            for competition robotics.
+                        </li>
+
+                        <li>
+                            Mentor more than 10 teammates in Autodesk
+                            Fusion 360 and mechanical modeling.
+                        </li>
+
+                        <li>
+                            Designed a gear holder implemented on
+                            the competition robot.
+                        </li>
+
+                        <li>
+                            Collaborate on mechanical assemblies,
+                            drivetrain layouts and mechanism integration.
+                        </li>
+                    </ul>
+
+                    <div class="tags">
+                        <span>CAD</span>
+                        <span>Mechanical Design</span>
+                        <span>Leadership</span>
+                        <span>Prototyping</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <article class="experience-item">
+
+                <div class="experience-heading">
+
+                    <h3>AutoZone</h3>
+
+                    <p>June 2026 – Present</p>
+
+                    <p class="location">
+                        Miami, FL
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h4>Sales Associate</h4>
+
+                    <ul>
+                        <li>
+                            Perform automotive battery and alternator
+                            testing using diagnostic equipment.
+                        </li>
+
+                        <li>
+                            Assist customers with vehicle diagnostic
+                            trouble codes through Fix Finder.
+                        </li>
+
+                        <li>
+                            Identify compatible mechanical and electrical
+                            replacement components.
+                        </li>
+
+                        <li>
+                            Support battery replacement, inventory
+                            organization and new store setup.
+                        </li>
+                    </ul>
+
+                    <div class="tags">
+                        <span>Diagnostics</span>
+                        <span>Automotive</span>
+                        <span>Troubleshooting</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- SKILLS -->
+
+        <section id="skills" class="content-section">
+
+            <p class="eyebrow">
+                03 / TECHNICAL TOOLKIT
+            </p>
+
+            <h2 class="section-title">
+                Technical Skills<span>.</span>
+            </h2>
+
+            <div class="skills-grid">
+
+                <article class="skill-card">
+
+                    <h3>Mechanical Design</h3>
+
+                    <ul>
+                        <li>Autodesk Fusion 360</li>
+                        <li>Parametric Modeling</li>
+                        <li>Mechanical Assemblies</li>
+                        <li>Gear Systems</li>
+                        <li>Robotics Design</li>
+                    </ul>
+
+                </article>
+
+                <article class="skill-card">
+
+                    <h3>Engineering Foundations</h3>
+
+                    <ul>
+                        <li>Differential Calculus</li>
+                        <li>Integral Calculus</li>
+                        <li>Classical Mechanics</li>
+                        <li>Electricity &amp; Magnetism</li>
+                        <li>Chemistry</li>
+                    </ul>
+
+                </article>
+
+                <article class="skill-card">
+
+                    <h3>Developing Skills</h3>
+
+                    <ul>
+                        <li>Python — Beginner</li>
+                        <li>Arduino — Fundamentals</li>
+                        <li>Ansys optiSLang — Introductory</li>
+                        <li>HTML, CSS &amp; JavaScript</li>
+                        <li>Git &amp; GitHub</li>
+                    </ul>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- EDUCATION -->
+
+        <section id="education" class="content-section">
+
+            <p class="eyebrow">
+                04 / ACADEMIC BACKGROUND
+            </p>
+
+            <h2 class="section-title">
+                Education<span>.</span>
+            </h2>
+
+            <div class="education-card">
+
+                <div>
+
+                    <h3>Rice University</h3>
+
+                    <p>
+                        Incoming Undergraduate
+                    </p>
+
+                    <p>
+                        Intended Major: Mechanical Engineering
+                    </p>
+
+                    <p>
+                        Expected Graduation: 2031
+                    </p>
+
+                    <p class="award">
+                        QuestBridge National College Match Scholar
+                    </p>
+
+                </div>
+
+                <div class="education-location">
+
+                    <p>Houston, Texas</p>
+
+                    <p>Fall 2027</p>
+
+                </div>
+
+            </div>
+
+            <div class="education-card">
+
+                <div>
+
+                    <h3>Miami Beach Senior High School</h3>
+
+                    <p>Expected Graduation: 2027</p>
+
+                    <p>
+                        AP Calculus AB &amp; BC · AP Chemistry
+                    </p>
+
+                    <p>
+                        AP Physics C: Mechanics · Electricity &amp; Magnetism
+                    </p>
+
+                    <p class="award">
+                        MIT Book Award · AP Scholar with Distinction
+                    </p>
+
+                </div>
+
+                <div class="education-location">
+
+                    <p>Miami Beach, Florida</p>
+
+                    <p>Class of 2027</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+
+        <section id="contact" class="contact-section">
+
+            <p class="eyebrow">
+                05 / CONTACT
+            </p>
+
+            <h2 class="section-title">
+                Let's connect<span>.</span>
+            </h2>
+
+            <p>
+                Interested in engineering internships, CAD opportunities,
+                manufacturing, quality assurance and hands-on
+                mechanical design experience in South Florida.
+            </p>
+
+            <a href="https://github.com/MarcoMejia3"
+               class="primary-button"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                View GitHub Profile ↗
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © <span id="year"></span> Marco Mejía
+        </p>
+
+        <p>
+            Miami, Florida
+        </p>
+
+        <a href="#top">
+            Back to top ↑
+        </a>
+
+    </footer>
+
 </body>
+
 </html>
