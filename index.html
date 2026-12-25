@@ -1,676 +1,431 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-          content="Marco Mejía's mechanical engineering portfolio.
-          Mechanical design, aerodynamics, robotics and manufacturing.">
-
-    <title>Marco Mejía | Engineering Portfolio</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <script src="script.js" defer></script>
+<meta charset="utf-8">
+<script>
+const ONSHAPE_URL = ""; // Paste your view-only Onshape link between these quotes.
+const LINKEDIN_URL = "https://www.linkedin.com/in/marco-mejia-b20b28327/";
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Marco Mejía’s engineering portfolio. Explore a complete FRC robot CAD assembly and AeroLab, a NACA airfoil project.">
+<title>Marco Mejía | Mechanical Engineering</title>
+<style>
+:root{--bg:#08131f;--box:#0d2031;--edge:#244055;--green:#65edda;--ink:#eef6ff;--dim:#abc0d2;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);margin:0;font:16px/1.65 "Segoe UI",Arial,sans-serif}
+main,nav,footer{width:min(1120px,90%);margin:auto}
+header{position:sticky;top:0;background:#08131ff5;z-index:3;border-bottom:1px solid var(--edge)}
+nav,footer,.bar,.row,.links,.actions,.tags{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav,footer,.bar,.row{justify-content:space-between}
+nav{min-height:76px;padding:12px 0}
+.links{gap:clamp(10px,2vw,32px);font-size:15px}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+a:hover,nav a.current,em,.label,.plus,.accent{color:var(--green)}
+em{font-style:normal}
+.logo{font-weight:800;font-size:26px;letter-spacing:-1px}
+p,li,.links,footer{color:var(--dim)}
+p{margin:0 0 15px}
+h1,h2,h3,.name{line-height:1.1;letter-spacing:-.045em;margin:0 0 16px}
+h1{font-size:clamp(44px,6.2vw,80px)}
+h2{font-size:clamp(34px,4vw,52px);margin-bottom:32px}
+h3,.name{font-size:25px;font-weight:700}
+.label,.bar,.tags span,small{font:600 12px/1.6 Consolas,monospace;letter-spacing:1.2px}
+.label{display:block;margin-bottom:14px;text-transform:uppercase}
+.hero,.pair,.skills{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:5%}
+.hero{padding:clamp(50px,8vw,110px) 0}
+.hero>*,.pair>*{min-width:0}
+.lead{font-weight:600;font-size:20px;color:var(--ink);margin-bottom:4px}
+.actions{margin-top:22px;gap:10px}
+.btn,button{display:inline-block;font:600 14px/1.4 "Segoe UI",sans-serif;border:1px solid var(--edge);border-radius:6px;padding:11px 17px;background:var(--bg)}
+.primary,button[aria-pressed=true]{background:var(--green);color:var(--bg);border-color:var(--green)}
+.primary:hover{color:var(--bg);background:#bafff3}
+button:hover,.btn:hover,details:hover,details[open]{border-color:var(--green)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.frame,details,.skills article,.panel{background:var(--box);border:1px solid var(--edge);border-radius:13px}
+.frame{overflow:hidden;margin:0}
+.grid{background:linear-gradient(#24425866 1px,transparent 1px),linear-gradient(90deg,#24425866 1px,transparent 1px),radial-gradient(ellipse,#153951,#091a29);background-size:26px 26px,26px 26px,100% 100%}
+.bar{padding:13px 16px;color:var(--dim);gap:6px}
+.bar button{font-size:12px;padding:6px 10px}
+canvas{display:block;width:100%;aspect-ratio:1.48;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+section{padding:70px 0;border-top:1px solid var(--edge)}
+details{margin:18px 0}
+summary{display:flex;align-items:center;gap:20px;padding:clamp(19px,3vw,36px);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary>span:first-child{flex:1}
+.name{display:block;font-size:clamp(26px,3vw,36px);margin-bottom:8px}
+.sub{color:var(--dim);display:block}
+.plus{font:28px monospace}
+.plus:before{content:"+"}
+details[open] .plus:before{content:"−"}
+.inside,.panel,.skills article{padding:clamp(18px,3vw,34px)}
+.inside,.entry{border-top:1px solid var(--edge)}
+.tags{gap:8px;margin:14px 0 0}
+.tags span{padding:5px 10px;color:var(--green);background:#65edda0c;border:1px solid #65edda30;border-radius:5px;letter-spacing:0}
+.pair{align-items:start;grid-template-columns:1fr 1.4fr}
+.entry{padding:32px 0}
+.entry h3{margin-bottom:8px}
+.panel{background:#071925}
+.panel .row{padding:10px 0;border-bottom:1px solid var(--edge)}
+.panel .row:last-child{border:0}
+.panel b{color:var(--green)}
+#parts{margin:24px 0 16px}
+#partText{border-left:2px solid var(--green);padding:4px 0 4px 18px}
+model-viewer{width:100%;height:clamp(290px,48vw,540px)}
+[hidden]{display:none!important}
+.skills{grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.skills h3{font-size:21px}
+.skills p{margin:0}
+footer{padding:26px 0;border-top:1px solid var(--edge);font-size:14px}
+@media(max-width:800px){
+.hero,.pair,.skills{grid-template-columns:1fr;gap:22px}
+nav{justify-content:center;gap:4px 18px}
+.links{font-size:13px;justify-content:center}
+section{padding:45px 0}
+html{scroll-padding-top:125px}
+.hero{padding:44px 0}
+.bar{font-size:10px;letter-spacing:.5px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body id="top">
-
-    <!-- NAVIGATION -->
-
-    <header>
-        <nav class="navbar">
-
-            <a href="#top" class="logo">
-                MM<span>.</span>
-            </a>
-
-            <div class="nav-links">
-                <a href="#projects">Projects</a>
-                <a href="#experience">Experience</a>
-                <a href="#skills">Skills</a>
-                <a href="#education">Education</a>
-                <a href="#contact">Contact</a>
-            </div>
-
-        </nav>
-    </header>
-
-    <main>
-
-        <!-- HOME -->
-
-        <section class="hero">
-
-            <div class="hero-content">
-
-                <p class="eyebrow">
-                    MECHANICAL ENGINEERING
-                </p>
-
-                <h1>
-                    Marco Mejía<span>.</span>
-                </h1>
-
-                <h2 class="subtitle">
-                    Incoming Rice University Student
-                </h2>
-
-                <p class="class-year">
-                    Class of 2031 · QuestBridge Scholar
-                </p>
-
-                <p class="description">
-                    I design mechanical systems, build competition
-                    robots and explore how engineering principles
-                    translate into physical designs.
-                </p>
-
-                <p class="description">
-                    Currently developing an interactive airfoil
-                    simulator and expanding my experience in CAD,
-                    aerodynamics and manufacturing.
-                </p>
-
-                <div class="buttons">
-
-                    <a href="#projects" class="primary-button">
-                        Explore Projects ↓
-                    </a>
-
-                    <a href="https://github.com/MarcoMejia3"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="secondary-button">
-                        GitHub ↗
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- ENGINEERING ILLUSTRATION -->
-
-            <div class="blueprint">
-
-                <div class="blueprint-header">
-                    <span>FIG. 01</span>
-                    <span>AIRFOIL GEOMETRY</span>
-                </div>
-
-                <svg viewBox="0 0 540 330"
-                     role="img"
-                     aria-label="Concept illustration of a wing section">
-
-                    <defs>
-
-                        <linearGradient id="skin"
-                                        x2="0.2"
-                                        y2="1">
-
-                            <stop stop-color="#64e6e2"
-                                  stop-opacity=".65"/>
-
-                            <stop offset="1"
-                                  stop-color="#0875bb"
-                                  stop-opacity=".25"/>
-
-                        </linearGradient>
-
-                        <path id="rib"
-                              d="M55 203
-                              C55 181 113 169 189 174
-                              Q270 181 388 203
-                              Q230 210 150 217
-                              C100 220 55 215 55 203Z"/>
-
-                    </defs>
-
-                    <g stroke="#65edda" fill="none">
-
-                        <path fill="url(#skin)"
-                              d="M55 203
-                              L150 99
-                              C150 77 208 65 284 70
-                              Q365 77 483 99
-                              L388 203
-                              Q270 181 189 174
-                              C113 169 55 181 55 203"/>
-
-                        <g opacity=".5">
-
-                            <use href="#rib" x="95" y="-104"/>
-                            <use href="#rib" x="76" y="-83.2"/>
-                            <use href="#rib" x="57" y="-62.4"/>
-                            <use href="#rib" x="38" y="-41.6"/>
-                            <use href="#rib" x="19" y="-20.8"/>
-
-                            <path d="
-                                M76 186l95 -104
-                                M124 176l95 -104
-                                M189 174l95 -104
-                                M266 184l95 -104
-                                M330 193l95 -104"/>
-
-                        </g>
-
-                        <use href="#rib"
-                             fill="#10354a"
-                             stroke-width="2"/>
-
-                        <path stroke-dasharray="6 5"
-                              d="M43 203H402"/>
-
-                        <path d="
-                            M55 224V262
-                            M388 216V262
-                            M55 252H388
-                            M62 248l-7 4 7 4
-                            M381 248l7 4 -7 4"/>
-
-                    </g>
-
-                    <text x="221"
-                          y="280"
-                          text-anchor="middle"
-                          fill="#a7bbce"
-                          font-family="monospace"
-                          font-size="14">
-
-                        200 mm
-
-                    </text>
-
-                </svg>
-
-                <div class="blueprint-footer">
-                    NACA 2412 / CONCEPT SKETCH
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- PROJECTS -->
-
-        <section id="projects" class="content-section">
-
-            <p class="eyebrow">
-                01 / ENGINEERING PROJECTS
-            </p>
-
-            <h2 class="section-title">
-                Selected Projects<span>.</span>
-            </h2>
-
-            <div class="featured-project">
-
-                <div class="project-info">
-
-                    <div class="status">
-                        <div class="status-dot"></div>
-                        IN DEVELOPMENT
-                    </div>
-
-                    <h3>AeroLab</h3>
-
-                    <h4>
-                        Interactive Airfoil &amp; Wind-Tunnel Simulator
-                    </h4>
-
-                    <p>
-                        A browser-based engineering project exploring
-                        the relationships between airfoil geometry,
-                        angle of attack, airflow velocity and
-                        aerodynamic performance.
-                    </p>
-
-                    <p>
-                        The project will connect mathematical modeling
-                        with a corresponding Fusion 360 wing section
-                        and manufacturing drawing.
-                    </p>
-
-                    <div class="tags">
-                        <span>JavaScript</span>
-                        <span>Aerodynamics</span>
-                        <span>Fusion 360</span>
-                        <span>Calculus</span>
-                    </div>
-
-                    <details>
-
-                        <summary>
-                            View engineering objectives
-                        </summary>
-
-                        <ul>
-                            <li>Generate NACA four-digit airfoils.</li>
-                            <li>Calculate Reynolds number.</li>
-                            <li>Estimate lift and drag coefficients.</li>
-                            <li>Visualize airflow and stall behavior.</li>
-                            <li>Compare predictions with published data.</li>
-                            <li>Create a corresponding CAD model.</li>
-                            <li>Produce a dimensioned technical drawing.</li>
-                        </ul>
-
-                    </details>
-
-                </div>
-
-                <div class="project-specs">
-
-                    <p class="eyebrow">
-                        DESIGN PARAMETERS
-                    </p>
-
-                    <div class="spec">
-                        <span>Airfoil</span>
-                        <strong>NACA 2412</strong>
-                    </div>
-
-                    <div class="spec">
-                        <span>Chord Length</span>
-                        <strong>200 mm</strong>
-                    </div>
-
-                    <div class="spec">
-                        <span>Maximum Camber</span>
-                        <strong>2%</strong>
-                    </div>
-
-                    <div class="spec">
-                        <span>Camber Position</span>
-                        <strong>40%</strong>
-                    </div>
-
-                    <div class="spec">
-                        <span>Thickness</span>
-                        <strong>12%</strong>
-                    </div>
-
-                    <div class="spec">
-                        <span>Reference Airspeed</span>
-                        <strong>30 m/s</strong>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- OTHER CAD PROJECTS -->
-
-            <div class="project-grid">
-
-                <article class="project-card">
-
-                    <p class="project-number">CAD / 01</p>
-
-                    <h3>Two-Stage Gearbox</h3>
-
-                    <p>
-                        A mechanical transmission design exploring
-                        gear reduction, shaft placement and component
-                        packaging within a compact assembly.
-                    </p>
-
-                    <div class="tags">
-                        <span>Fusion 360</span>
-                        <span>Machine Design</span>
-                    </div>
-
-                </article>
-
-                <article class="project-card">
-
-                    <p class="project-number">CAD / 02</p>
-
-                    <h3>Swerve Drive Chassis</h3>
-
-                    <p>
-                        A competition robotics chassis design exploring
-                        drivetrain integration, structural layout and
-                        mechanical clearances.
-                    </p>
-
-                    <div class="tags">
-                        <span>Robotics</span>
-                        <span>Assemblies</span>
-                    </div>
-
-                </article>
-
-                <article class="project-card">
-
-                    <p class="project-number">CAD / 03</p>
-
-                    <h3>Rack &amp; Pinion</h3>
-
-                    <p>
-                        A mechanical design study demonstrating
-                        the conversion of rotational motion into
-                        controlled linear displacement.
-                    </p>
-
-                    <div class="tags">
-                        <span>Mechanisms</span>
-                        <span>Kinematics</span>
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- EXPERIENCE -->
-
-        <section id="experience" class="content-section">
-
-            <p class="eyebrow">
-                02 / PROFESSIONAL BACKGROUND
-            </p>
-
-            <h2 class="section-title">
-                Experience<span>.</span>
-            </h2>
-
-            <article class="experience-item">
-
-                <div class="experience-heading">
-
-                    <h3>FIRST Robotics</h3>
-
-                    <p>Team 7652</p>
-
-                    <p class="location">
-                        Miami Beach, FL
-                    </p>
-
-                </div>
-
-                <div>
-
-                    <h4>Vice President &amp; Head of Design</h4>
-
-                    <ul>
-                        <li>
-                            Lead mechanical design and CAD development
-                            for competition robotics.
-                        </li>
-
-                        <li>
-                            Mentor more than 10 teammates in Autodesk
-                            Fusion 360 and mechanical modeling.
-                        </li>
-
-                        <li>
-                            Designed a gear holder implemented on
-                            the competition robot.
-                        </li>
-
-                        <li>
-                            Collaborate on mechanical assemblies,
-                            drivetrain layouts and mechanism integration.
-                        </li>
-                    </ul>
-
-                    <div class="tags">
-                        <span>CAD</span>
-                        <span>Mechanical Design</span>
-                        <span>Leadership</span>
-                        <span>Prototyping</span>
-                    </div>
-
-                </div>
-
-            </article>
-
-            <article class="experience-item">
-
-                <div class="experience-heading">
-
-                    <h3>AutoZone</h3>
-
-                    <p>June 2026 – Present</p>
-
-                    <p class="location">
-                        Miami, FL
-                    </p>
-
-                </div>
-
-                <div>
-
-                    <h4>Sales Associate</h4>
-
-                    <ul>
-                        <li>
-                            Perform automotive battery and alternator
-                            testing using diagnostic equipment.
-                        </li>
-
-                        <li>
-                            Assist customers with vehicle diagnostic
-                            trouble codes through Fix Finder.
-                        </li>
-
-                        <li>
-                            Identify compatible mechanical and electrical
-                            replacement components.
-                        </li>
-
-                        <li>
-                            Support battery replacement, inventory
-                            organization and new store setup.
-                        </li>
-                    </ul>
-
-                    <div class="tags">
-                        <span>Diagnostics</span>
-                        <span>Automotive</span>
-                        <span>Troubleshooting</span>
-                    </div>
-
-                </div>
-
-            </article>
-
-        </section>
-
-        <!-- SKILLS -->
-
-        <section id="skills" class="content-section">
-
-            <p class="eyebrow">
-                03 / TECHNICAL TOOLKIT
-            </p>
-
-            <h2 class="section-title">
-                Technical Skills<span>.</span>
-            </h2>
-
-            <div class="skills-grid">
-
-                <article class="skill-card">
-
-                    <h3>Mechanical Design</h3>
-
-                    <ul>
-                        <li>Autodesk Fusion 360</li>
-                        <li>Parametric Modeling</li>
-                        <li>Mechanical Assemblies</li>
-                        <li>Gear Systems</li>
-                        <li>Robotics Design</li>
-                    </ul>
-
-                </article>
-
-                <article class="skill-card">
-
-                    <h3>Engineering Foundations</h3>
-
-                    <ul>
-                        <li>Differential Calculus</li>
-                        <li>Integral Calculus</li>
-                        <li>Classical Mechanics</li>
-                        <li>Electricity &amp; Magnetism</li>
-                        <li>Chemistry</li>
-                    </ul>
-
-                </article>
-
-                <article class="skill-card">
-
-                    <h3>Developing Skills</h3>
-
-                    <ul>
-                        <li>Python — Beginner</li>
-                        <li>Arduino — Fundamentals</li>
-                        <li>Ansys optiSLang — Introductory</li>
-                        <li>HTML, CSS &amp; JavaScript</li>
-                        <li>Git &amp; GitHub</li>
-                    </ul>
-
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- EDUCATION -->
-
-        <section id="education" class="content-section">
-
-            <p class="eyebrow">
-                04 / ACADEMIC BACKGROUND
-            </p>
-
-            <h2 class="section-title">
-                Education<span>.</span>
-            </h2>
-
-            <div class="education-card">
-
-                <div>
-
-                    <h3>Rice University</h3>
-
-                    <p>
-                        Incoming Undergraduate
-                    </p>
-
-                    <p>
-                        Intended Major: Mechanical Engineering
-                    </p>
-
-                    <p>
-                        Expected Graduation: 2031
-                    </p>
-
-                    <p class="award">
-                        QuestBridge National College Match Scholar
-                    </p>
-
-                </div>
-
-                <div class="education-location">
-
-                    <p>Houston, Texas</p>
-
-                    <p>Fall 2027</p>
-
-                </div>
-
-            </div>
-
-            <div class="education-card">
-
-                <div>
-
-                    <h3>Miami Beach Senior High School</h3>
-
-                    <p>Expected Graduation: 2027</p>
-
-                    <p>
-                        AP Calculus AB &amp; BC · AP Chemistry
-                    </p>
-
-                    <p>
-                        AP Physics C: Mechanics · Electricity &amp; Magnetism
-                    </p>
-
-                    <p class="award">
-                        MIT Book Award · AP Scholar with Distinction
-                    </p>
-
-                </div>
-
-                <div class="education-location">
-
-                    <p>Miami Beach, Florida</p>
-
-                    <p>Class of 2027</p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- CONTACT -->
-
-        <section id="contact" class="contact-section">
-
-            <p class="eyebrow">
-                05 / CONTACT
-            </p>
-
-            <h2 class="section-title">
-                Let's connect<span>.</span>
-            </h2>
-
-            <p>
-                Interested in engineering internships, CAD opportunities,
-                manufacturing, quality assurance and hands-on
-                mechanical design experience in South Florida.
-            </p>
-
-            <a href="https://github.com/MarcoMejia3"
-               class="primary-button"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                View GitHub Profile ↗
-
-            </a>
-
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-
-    <footer>
-
-        <p>
-            © <span id="year"></span> Marco Mejía
-        </p>
-
-        <p>
-            Miami, Florida
-        </p>
-
-        <a href="#top">
-            Back to top ↑
-        </a>
-
-    </footer>
-
+<header><nav aria-label="Main navigation">
+<a class="logo" href="#top" aria-label="Marco Mejía home">MM<em>.</em></a>
+<div class="links">
+<a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+</div></nav></header>
+<main>
+<div class="hero">
+<div>
+<span class="label">Mechanical engineering · Miami, FL</span>
+<h1>Marco Mejía<em>.</em></h1>
+<p class="lead">Incoming student at Rice University</p>
+<p class="accent">Class of 2031 · QuestBridge Scholar</p>
+<p>I design mechanisms for competition robots and teach teammates to model parts in Fusion 360. My latest project explores how the shape of a wing affects lift and drag.</p>
+<div class="actions">
+<a class="btn primary" href="#projects">Explore projects ↓</a>
+<a class="btn linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+<a class="btn" href="https://github.com/MarcoMejia3" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</div></div>
+<figure class="frame">
+<div class="bar"><span>FIG. 01 / NACA 2412</span><span class="accent">3D GEOMETRY</span></div>
+<canvas class="grid" id="wing" tabindex="0" aria-label="NACA 2412 wing. Drag or use arrow keys to rotate. Use plus and minus to zoom."></canvas>
+<figcaption class="bar"><span>DRAG TO ROTATE</span>
+<div><button id="reset">Reset view</button> <button id="pause">Pause motion</button></div>
+</figcaption></figure>
+</div>
+
+<section id="projects">
+<span class="label">01 / Design portfolio</span>
+<h2>Selected projects<em>.</em></h2>
+<details>
+<summary><span><span class="label">01 / Aerodynamics · In development</span>
+<span class="name">AeroLab</span>
+<span class="sub">Interactive airfoil and wind-tunnel simulator</span></span>
+<span class="plus" aria-hidden="true"></span></summary>
+<div class="inside pair">
+<div><h3>From equations to CAD</h3>
+<p>The rotating wing above uses the NACA four-digit equations. I’m starting with a 200 mm chord and a 150 mm span. The particles illustrate cursor interaction only.</p>
+<p>Next I’ll estimate lift and drag, calculate Reynolds number and compare the predictions with published data. I plan to use the same profile coordinates in Fusion 360 for a dimensioned drawing.</p>
+<div class="tags"><span>JavaScript</span><span>Calculus</span><span>Fusion 360</span></div></div>
+<div class="panel"><span class="label">Reference geometry</span>
+<div class="row">Profile <b>NACA 2412</b></div>
+<div class="row">Chord <b>200 mm</b></div>
+<div class="row">Maximum camber <b>4 mm</b></div>
+<div class="row">Camber location <b>80 mm</b></div>
+<div class="row">Nominal thickness <b>24 mm</b></div>
+<div class="row">Reference airspeed <b>30 m/s</b></div></div>
+</div></details>
+<details id="robot">
+<summary><span><span class="label">02 / Robotics · CAD complete</span>
+<span class="name">2026 FRC Robot</span>
+<span class="sub">Offseason assembly · Swerve drive, intake, transport and shooter</span></span>
+<span class="plus" aria-hidden="true"></span></summary>
+<div class="inside">
+<h3>Designing the ball path</h3>
+<p>In summer 2026, I modeled a complete FIRST Robotics Competition robot in Fusion 360. I had to fit the intake, internal guides and shooter above a swerve drivetrain while keeping a continuous path for the balls.</p>
+<p>I completed the CAD assembly. Our team lost sponsorship before fabrication, so we couldn’t build or test this design.</p>
+<a class="btn primary" id="onshape" target="_blank" rel="noopener noreferrer" hidden>Inspect the assembly in Onshape ↗</a>
+<div id="parts" class="actions" role="group" aria-label="Robot subsystems"></div>
+<div id="partText" aria-live="polite"></div>
+<div class="frame" id="viewer" hidden>
+<div class="bar"><span id="caption"></span><button id="homeCam">Reset view</button><button id="spin">Auto rotate</button></div>
+<model-viewer class="grid" id="cad" camera-controls touch-action="pan-y" shadow-intensity="0.8" camera-orbit="40deg 65deg auto"></model-viewer>
+</div>
+<small id="loading" role="status"></small>
+</div></details>
+</section>
+
+<section id="experience">
+<span class="label">02 / Work and leadership</span><h2>Experience<em>.</em></h2>
+<article class="entry pair">
+<div><h3>FIRST Robotics</h3><span class="accent">Team 7652 · Miami Beach</span></div>
+<div><h3>Vice President &amp; Head of Design</h3>
+<p>I lead mechanical design and have taught more than 10 teammates to model parts and assemblies in Fusion 360. I also designed a gear holder that our team installed on a competition robot.</p>
+<div class="tags"><span>Mechanical design</span><span>CAD mentoring</span><span>Prototyping</span></div></div></article>
+<article class="entry pair">
+<div><h3>AutoZone</h3><span class="accent">Miami · June 2026 – Present</span></div>
+<div><h3>Sales Associate</h3><p>I test batteries and alternators, help customers interpret Fix Finder diagnostic codes and identify compatible replacement parts. I also replace batteries and helped set up a new store.</p>
+<div class="tags"><span>Diagnostics</span><span>Parts identification</span><span>Customer support</span></div></div></article>
+<article class="entry pair">
+<div><h3>CyberPatriot</h3><span class="accent">NJROTC · 2026 State Round</span></div>
+<div><h3>Cybersecurity Team Member</h3>
+<p class="accent">Team ranking · 3rd in the NJROTC division at the state round</p>
+<p>I work with teammates in virtual machines to review operating system settings and correct security configuration issues during timed competition rounds.</p>
+<div class="tags"><span>Virtual machines</span><span>Defensive security fundamentals</span></div></div></article>
+</section>
+
+<section id="skills">
+<span class="label">03 / Technical toolkit</span><h2>Skills<em>.</em></h2>
+<div class="skills">
+<article><h3>Mechanical design</h3><p>Autodesk Fusion 360, parametric modeling, mechanical assemblies, gear systems and robotics.</p></article>
+<article><h3>Engineering foundations</h3><p>Differential and integral calculus, mechanics, chemistry, electricity and magnetism.</p></article>
+<article><h3>Currently learning</h3><p>Python, Arduino, Ansys optiSLang, GitHub, web development and virtual machine configuration.</p></article>
+</div></section>
+<section id="education">
+<span class="label">04 / Academic background</span><h2>Education<em>.</em></h2>
+<article class="entry pair"><div><h3>Rice University</h3>Houston, TX · Class of 2031</div>
+<div><strong>Incoming undergraduate · Fall 2027</strong><p>Intended major in mechanical engineering</p><span class="accent">QuestBridge National College Match Scholar</span></div></article>
+<article class="entry pair"><div><h3>Miami Beach Senior High School</h3>Class of 2027</div>
+<div><p>AP Calculus AB and BC, AP Chemistry and independent study for both AP Physics C exams.</p><span class="accent">MIT Book Award · AP Scholar with Distinction</span></div></article>
+</section>
+<section id="contact">
+<span class="label">05 / Contact</span><h2>Let’s connect<em>.</em></h2>
+<p>I’m looking for opportunities in South Florida involving CAD, manufacturing, quality inspection and engineering support.</p>
+<div class="actions"><a class="btn primary linkedin" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+<a class="btn" href="https://github.com/MarcoMejia3" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+</section>
+</main>
+<footer>© Marco Mejía · Miami, Florida <a href="#top">Back to top ↑</a></footer>
+<script>
+const byId = id => document.getElementById(id);
+document.querySelectorAll('.linkedin').forEach(a => a.href = LINKEDIN_URL);
+if (/^https:\/\//i.test(ONSHAPE_URL.trim())) {
+  byId('onshape').href = ONSHAPE_URL.trim();
+  byId('onshape').hidden = false;
+}
+function markSection() {
+  const active = [...document.querySelectorAll('main section')].filter(s => s.getBoundingClientRect().top < 155).pop();
+  const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
+  for (const link of document.querySelectorAll('.links a')) {
+    const match = link.hash === (bottom ? '#contact' : '#' + active?.id);
+    link.classList.toggle('current',match);
+    if (match) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+addEventListener('scroll',markSection,{passive:true});
+markSection();
+
+// Optional GLB files are detected when the corresponding view opens.
+const parts = {
+  robot:['Full robot','The chassis supports the collection, transport and scoring mechanisms. I used the full assembly to study how they fit together.'],
+  drivetrain:['Swerve drive','Independently steered wheel modules let the robot translate and turn at the same time. Their locations constrain the space available for the intake.'],
+  intake:['Intake','The intake collects balls at the front of the robot and transfers them into the guide path.'],
+  transport:['Ball path','Internal guides direct the balls from the intake to the shooter. The entry and exit positions connect the two mechanisms.'],
+  shooter:['Shooter','The shooter receives balls at the end of the guide path and accelerates them toward the target. Launch speed and accuracy remain untested.']
+};
+const cad = byId('cad');
+let selected = 'robot', requestID = 0, modelModule;
+function describe(key) {
+  selected = key;
+  const [title,description] = parts[key];
+  const h = document.createElement('h3'), p = document.createElement('p');
+  h.textContent = title;
+  p.textContent = description;
+  byId('partText').replaceChildren(h,p);
+  for (const b of byId('parts').children) b.setAttribute('aria-pressed',String(b.value === key));
+}
+async function showModel(key) {
+  describe(key);
+  const id = ++requestID;
+  const panel = byId('viewer'), message = byId('loading');
+  panel.hidden = true;
+  message.textContent = '';
+  cad.removeAttribute('src');
+  if (location.protocol === 'file:' || !byId('robot').open) return;
+  const path = './models/' + key + '.glb';
+  try {
+    const check = await fetch(path,{method:'HEAD'});
+    if (id !== requestID || !check.ok || check.headers.get('content-type')?.includes('text/html')) return;
+    message.textContent = 'Loading 3D model…';
+    modelModule ??= import('https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js');
+    await modelModule;
+    if (id !== requestID) return;
+    byId('caption').textContent = parts[key][0];
+    cad.alt = '2026 FRC CAD · ' + parts[key][0];
+    cad.addEventListener('load', () => {
+      if (id === requestID) message.textContent = '';
+    },{once:true});
+    cad.addEventListener('error', () => {
+      if (id === requestID) { panel.hidden = true; message.textContent = '3D preview unavailable.'; }
+    },{once:true});
+    panel.hidden = false;
+    cad.src = path;
+  } catch {
+    if (id === requestID) message.textContent = '3D preview unavailable.';
+  }
+}
+for (const [key,[title]] of Object.entries(parts)) {
+  const button = document.createElement('button');
+  button.value = key;
+  button.textContent = title;
+  button.onclick = () => showModel(key);
+  byId('parts').append(button);
+}
+describe('robot');
+byId('robot').ontoggle = () => showModel(selected);
+byId('homeCam').onclick = () => {
+  cad.cameraOrbit = '40deg 65deg auto';
+  cad.cameraTarget = 'auto auto auto';
+  cad.fieldOfView = 'auto';
+  cad.jumpCameraToGoal();
+};
+byId('spin').onclick = () => {
+  cad.autoRotate = !cad.autoRotate;
+  byId('spin').textContent = cad.autoRotate ? 'Stop rotation' : 'Auto rotate';
+};
+
+// NACA 2412 with a closed trailing edge. Coordinates in millimeters.
+const canvas = byId('wing'), ctx = canvas.getContext('2d');
+const topSide = [], bottomSide = [];
+for (let i=0; i<=96; i++) {
+  const x = (1-Math.cos(i*Math.PI/96))/2;
+  const k = .02 / (x < .4 ? .16 : .36);
+  const c = .02 - k*(x-.4)**2;
+  const a = Math.atan(2*k*(.4-x));
+  const t = .6*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1036*x**4);
+  for (const s of [1,-1]) {
+    (s===1?topSide:bottomSide).push([200*(x-s*t*Math.sin(a)-.5),200*(c+s*t*Math.cos(a))]);
+  }
+}
+const profile = topSide.concat(bottomSide.reverse().slice(1,-1));
+let yaw, pitch, zoom, time=0, drag=null, cursor=null;
+let moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let visible = true, dirty = true;
+function reset() {
+  yaw=.55; pitch=.46; zoom=1; time=0; dirty=true;
+}
+reset();
+byId('reset').onclick = reset;
+function motionLabel(){ byId('pause').textContent = moving?'Pause motion':'Resume motion'; }
+motionLabel();
+byId('pause').onclick = () => { moving=!moving; motionLabel(); dirty=true; };
+function rotate(dx,dy) {
+  yaw+=dx;
+  pitch=Math.max(-1.55,Math.min(1.55,pitch+dy));
+  dirty=true;
+}
+function scale(f){ zoom=Math.min(2.4,Math.max(.55,zoom*f)); dirty=true; }
+canvas.onpointerdown = e => {
+  canvas.setPointerCapture(e.pointerId);
+  drag=[e.clientX,e.clientY];
+};
+canvas.onpointermove = e => {
+  const bounds=canvas.getBoundingClientRect();
+  cursor=[e.clientX-bounds.left,e.clientY-bounds.top];
+  if (drag) {
+    rotate((e.clientX-drag[0])*.01,(e.clientY-drag[1])*.01);
+    drag=[e.clientX,e.clientY];
+  }
+};
+canvas.onlostpointercapture = () => { drag=null; cursor=null; };
+canvas.onpointerleave = () => cursor=null;
+canvas.addEventListener('wheel',e=>{
+  e.preventDefault(); scale(Math.exp(-e.deltaY*.001));
+},{passive:false});
+canvas.onkeydown = e => {
+  const keys={ArrowLeft:()=>rotate(-.1,0),ArrowRight:()=>rotate(.1,0),ArrowUp:()=>rotate(0,-.1),ArrowDown:()=>rotate(0,.1),'+':()=>scale(1.1),'-':()=>scale(.9),Home:reset};
+  if(Object.hasOwn(keys,e.key)){e.preventDefault();keys[e.key]();}
+};
+const stars=Array.from({length:850},()=>[135+Math.random()*130,Math.random()*6.283,Math.random()*240-120,.06+Math.random()*.26]);
+let w,h;
+function resize() {
+  w=canvas.clientWidth;h=canvas.clientHeight;
+  const d=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+  ctx.setTransform(d,0,0,d,0,0);dirty=true;
+}
+new ResizeObserver(resize).observe(canvas);
+resize();
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;dirty=true;}).observe(canvas);
+
+// Rotate points in 3D, then project them into the canvas.
+function draw() {
+  ctx.clearRect(0,0,w,h);
+  const ca=Math.cos(yaw),sa=Math.sin(yaw),cb=Math.cos(pitch),sb=Math.sin(pitch);
+  const factor=Math.min(w/325,h/258)*zoom;
+  function project(x,y,z) {
+    const depth=z*ca-x*sa;
+    const d=depth*cb+y*sb;
+    const f=factor*640/(640-d);
+    return [w/2+(x*ca+z*sa)*f,h/2-(y*cb-depth*sb)*f,d];
+  }
+  const cloud=stars.map(([r,a,y,v])=>{
+    const angle=a+time*v;
+    const q=project(r*Math.cos(angle),y,r*Math.sin(angle));
+    if(cursor && moving){
+      const dx=cursor[0]-q[0],dy=cursor[1]-q[1];
+      const pull=.78/(1+(dx*dx+dy*dy)/2400);
+      q[0]+=dx*pull;q[1]+=dy*pull;
+    }
+    return q;
+  });
+  function dots(front) {
+    ctx.fillStyle=front?'#81fff6':'#5ccedb';
+    for(const [x,y,d] of cloud){
+      if((d>0)!==front)continue;
+      ctx.globalAlpha=.44+d/1000;
+      const size=1.45+d/380;
+      ctx.fillRect(x,y,size,size);
+    }
+    ctx.globalAlpha=1;
+  }
+  dots(false);
+  const ribs=Array.from({length:11},(_,j)=>profile.map(([x,y])=>project(x,y,j*15-75)));
+  function path(points,fill,stroke) {
+    ctx.beginPath();
+    for(const q of points)ctx.lineTo(q[0],q[1]);
+    ctx.closePath();
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}
+  }
+  const near=ca>=0?10:0,far=10-near;
+  const faces=[];
+  for(let i=0;i<profile.length;i++){
+    const j=(i+1)%profile.length;
+    const [x,y]=profile[i],dx=profile[j][0]-x,dy=profile[j][1]-y;
+    const nx=-dy,ny=dx;
+    if(-nx*sa*cb+ny*sb-(x*nx+y*ny)/640<=0)continue;
+    const light=Math.max(0,(ny*.75-nx*.4)/Math.hypot(nx,ny));
+    const color='hsl('+(192-14*light)+' 65% '+(20+36*light)+'%)';
+    const face=[ribs[far][i],ribs[far][j],ribs[near][j],ribs[near][i]];
+    faces.push({face,color,depth:face.reduce((a,b)=>a+b[2],0)});
+  }
+  ctx.lineWidth=.75;
+  for(const {face,color} of faces.sort((a,b)=>a.depth-b.depth))path(face,color,color);
+  for(const rib of ribs)path(rib,null,'#b7fff855');
+  if(Math.abs(ca*cb)>75/640){
+    ctx.lineWidth=1.6;
+    path(ribs[near],'#103448','#93fff0');
+    const left=ribs[near][0],right=ribs[near][96];
+    ctx.setLineDash([5,4]);ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(left[0],left[1]);ctx.lineTo(right[0],right[1]);ctx.stroke();ctx.setLineDash([]);
+  }
+  dots(true);
+}
+let last=0;
+function tick(now){
+  const dt=Math.min((now-last)/1000,.05);last=now;
+  if(visible && (dirty||moving)){
+    if(moving){time+=dt;if(!drag)yaw+=dt*.11;}
+    draw();dirty=false;
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
 </body>
-
 </html>
