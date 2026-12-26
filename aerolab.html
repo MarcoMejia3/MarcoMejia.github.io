@@ -7,7 +7,362 @@
 
 <title>AeroLab | Marco Mejía</title>
 
-<link rel="stylesheet" href="css/aerolab.css">
+<style>
+:root {
+    --bg: #101112;
+    --surface: #191a1c;
+    --surface2: #232426;
+    --gold: #c6a477;
+    --ivory: #f3efe7;
+    --silver: #bfc3c7;
+    --muted: #a6a5a1;
+    --border: #393735;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: "Segoe UI",Arial,sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+header {
+    border-bottom: 1px solid var(--border);
+    background: #151617;
+}
+
+.container {
+    width: min(1350px,94%);
+    margin: auto;
+}
+
+nav {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--ivory);
+    font-weight: 700;
+    font-size: 24px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.intro {
+    padding: 45px 0 30px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font: 12px Consolas,monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(45px,7vw,78px);
+    letter-spacing: -3px;
+    line-height: 1;
+    margin: 18px 0;
+}
+
+h1 span {
+    color: var(--gold);
+}
+
+p {
+    color: var(--muted);
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 310px minmax(0,1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.panel-title {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border);
+    color: var(--gold);
+    font: 12px Consolas,monospace;
+    letter-spacing: 1.5px;
+}
+
+.panel-content {
+    padding: 20px;
+}
+
+.control {
+    margin-bottom: 23px;
+}
+
+.control-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.control-label output {
+    color: var(--gold);
+    font-family: Consolas,monospace;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--gold);
+    cursor: pointer;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg);
+    color: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font: inherit;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 11px 15px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--ivory);
+    border-radius: 5px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.primary {
+    background: var(--gold);
+    color: var(--bg);
+    border-color: var(--gold);
+    font-weight: 600;
+}
+
+.primary:hover {
+    background: #e0c49d;
+    color: var(--bg);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.visualizations {
+    display: grid;
+    gap: 20px;
+}
+
+svg {
+    display: block;
+    width: 100%;
+}
+
+#flow {
+    height: 380px;
+}
+
+.canvas-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+}
+
+.metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.metric small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.metric strong {
+    color: var(--gold);
+    font: 25px Consolas,monospace;
+}
+
+.metric p {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.graphs {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.graphs svg {
+    height: 260px;
+}
+
+#warning {
+    border: 1px solid #c6a47755;
+    background: #c6a4770a;
+    color: var(--gold);
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.documentation {
+    padding: 55px 0;
+}
+
+.documentation h2 {
+    font-size: 35px;
+    letter-spacing: -1px;
+}
+
+.documentation h3 {
+    margin-top: 25px;
+}
+
+.documentation p,
+.documentation li {
+    color: var(--muted);
+}
+
+.equation {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 5px;
+    padding: 18px;
+    color: var(--gold);
+    font-family: Consolas,monospace;
+    overflow-wrap: anywhere;
+}
+
+.documentation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width:900px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    .metrics {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .graphs,
+    .documentation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #flow {
+        height: 300px;
+    }
+
+    .metric {
+        padding: 15px;
+    }
+
+    .metric strong {
+        font-size: 20px;
+    }
+}
+
+.visualizations, .graphs > *, .metrics > *, .dashboard > * { min-width:0; }
+.metric strong { font-size:clamp(16px,1.8vw,24px); overflow-wrap:anywhere; }
+input[type=number] { background:var(--bg); color:var(--ivory); width:100%; padding:10px; border:1px solid var(--border); margin-bottom:12px; }
+select { margin-bottom:12px; }
+@media(max-width:600px) {
+    .metric { padding:12px; }
+    .control-label { flex-wrap:wrap; }
+    .control { margin-bottom:10px; }
+    .panel-content { padding:14px; }
+    .button-row button { flex:1; }
+    nav { flex-wrap:wrap; }
+}
+
+#flow,.graphs svg{background:#141516;height:auto}
+.tracer{animation:travel var(--period) linear infinite}
+.still .tracer{animation-play-state:paused}
+@keyframes travel{to{stroke-dashoffset:-100}}
+#copy-panel{overflow-wrap:anywhere;color:#e1bd8e}
+#csv{width:100%;background:#141516;color:white}
+[hidden]{display:none!important}
+</style>
 </head>
 
 <body>
@@ -38,11 +393,12 @@
     </p>
 
     <p class="eyebrow">
-        Version 2.1 / Educational Prototype / Not CFD
+        Version 2.2 / Educational Prototype / Not CFD
     </p>
 
 </section>
 
+<p id="startup" role="alert">Waiting for AeroLab. If this message stays visible, open this page in a browser with JavaScript enabled and reload with Ctrl + Shift + R.</p>
 <div class="dashboard">
 
     <!-- INPUT CONTROLS -->
@@ -161,9 +517,14 @@
                 </button>
 
             </div>
-
+            <div hidden id="copy-panel">
+                <p role="status" id="receipt"></p>
+                <details><summary>Download blocked? Copy CSV</summary>
+                <textarea aria-label="CSV data" id="csv" rows="5" readonly></textarea>
+                <button id="select-data">Select all</button> Press Ctrl+C to copy.
+                </details>
+            </div>
         </div>
-
     </aside>
 
     <!-- MAIN VISUALIZATION -->
@@ -176,9 +537,9 @@
                 02 / AIRFOIL GEOMETRY & FLOW VISUALIZATION
             </div>
 
-            <canvas id="flow"
+            <svg role="img" viewBox="0 0 800 380" id="flow"
             aria-label="Illustrative airfoil flow visualization">
-            </canvas>
+            </svg>
 
             <div class="canvas-footer">
 
@@ -269,9 +630,9 @@
                     03 / ESTIMATED LIFT CURVE
                 </div>
 
-                <canvas id="lift-graph"
+                <svg role="img" viewBox="0 0 410 260" id="lift-graph"
                 aria-label="Estimated lift coefficient versus angle of attack">
-                </canvas>
+                </svg>
             </div>
 
             <div class="panel">
@@ -279,9 +640,9 @@
                     04 / ESTIMATED DRAG CURVE
                 </div>
 
-                <canvas id="drag-graph"
+                <svg role="img" viewBox="0 0 410 260" id="drag-graph"
                 aria-label="Estimated drag coefficient versus angle of attack">
-                </canvas>
+                </svg>
             </div>
 
         </div>
@@ -476,8 +837,457 @@
 
 </main>
 
-<script src="js/airfoil.js"></script>
-<script src="js/aerolab.js"></script>
+<script id="model">
+// SI units for fluid calculations. Geometry is normalized by chord.
+const rho = 1.225;
+const mu = 1.81e-5;
 
+function sectionArea({upper, lower}) {
+    const points = upper.concat(lower.slice().reverse());
+    let twiceArea = 0;
+    points.forEach((a,i) => {
+        const b = points[(i+1) % points.length];
+        twiceArea += a.x*b.y - b.x*a.y;
+    });
+    return Math.abs(twiceArea) / 2;
+}
+
+// NACA CAMBER LINE
+
+function camberLine(x,s) {
+
+    if (s.m === 0) return 0;
+
+    return x < s.p
+        ? s.m / s.p**2 * (2*s.p*x-x*x)
+        : s.m / (1-s.p)**2 *
+            (1-2*s.p+2*s.p*x-x*x);
+}
+
+function camberSlope(x,s) {
+
+    if (s.m === 0) return 0;
+
+    return x < s.p
+        ? 2*s.m/s.p**2*(s.p-x)
+        : 2*s.m/(1-s.p)**2*(s.p-x);
+}
+
+// GENERATE AIRFOIL GEOMETRY
+
+function generateGeometry(s) {
+
+    const upper = [];
+    const lower = [];
+    const mean = [];
+
+    for (let i=0;i<=160;i++) {
+
+        const x =
+            (1-Math.cos(Math.PI*i/160))/2;
+
+        const yt = 5*s.t*(
+            0.2969*Math.sqrt(x)
+            -0.1260*x
+            -0.3516*x**2
+            +0.2843*x**3
+            -0.1036*x**4
+        );
+
+        const yc = camberLine(x,s);
+
+        const theta = Math.atan(camberSlope(x,s));
+
+        upper.push({
+            x: x-yt*Math.sin(theta),
+            y: yc+yt*Math.cos(theta)
+        });
+
+        lower.push({
+            x: x+yt*Math.sin(theta),
+            y: yc-yt*Math.cos(theta)
+        });
+
+        mean.push({x,y:yc});
+    }
+
+    return {upper,lower,mean};
+}
+
+// THIN-AIRFOIL ZERO-LIFT ANGLE
+
+function zeroLiftAngle(s) {
+
+    const n = 600;
+
+    let integral = 0;
+
+    for (let i=0;i<n;i++) {
+
+        const theta = (i+0.5)*Math.PI/n;
+
+        const x = (1-Math.cos(theta))/2;
+
+        integral += camberSlope(x,s) *
+            (1-Math.cos(theta))/n;
+    }
+
+    return integral;
+}
+
+// APPROXIMATE AERODYNAMIC MODEL
+
+function coefficients(angle,s) {
+
+    const alpha0 = s.alpha0;
+
+    const effective = angle*Math.PI/180-alpha0;
+
+    const effectiveDegrees = effective*180/Math.PI;
+
+    const excess = Math.max(
+        0,Math.abs(effectiveDegrees)-14
+    );
+
+    const cl = 2*Math.PI*effective *
+        Math.exp(-((excess/10)**2));
+
+    const cd = 0.012 +
+        0.015*cl*cl +
+        0.0008*excess*excess;
+
+    return {
+        cl,
+        cd,
+        effectiveDegrees,
+        stalled: excess > 0
+    };
+}
+
+function calculate(s) {
+
+    const polar = coefficients(s.alpha,s);
+
+    const q = 0.5*rho*s.speed*s.speed;
+
+    const re = rho*s.speed*s.c/mu;
+
+    return {
+        ...polar,
+        q,
+        re,
+        lift: q*s.c*polar.cl,
+        drag: q*s.c*polar.cd,
+        ratio: polar.cl/polar.cd
+    };
+}
+</script>
+<script>
+"use strict";
+document.getElementById("select-data").onclick=()=>{ $("csv").focus(); $("csv").select(); };
+const $ = id => document.getElementById(id);
+
+const fields = [
+    "alpha",
+    "speed",
+    "camber",
+    "position",
+    "thickness",
+    "chord"
+];
+
+const defaults = {
+    alpha: 5,
+    speed: 30,
+    camber: 2,
+    position: 40,
+    thickness: 12,
+    chord: 200
+};
+
+let state = {};
+let geometry = {};
+let result = {};
+
+let moving = !matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+
+
+// READ INPUT PARAMETERS
+
+function readState() {
+
+    const s = {};
+
+    fields.forEach(name => {
+        s[name] = Number($(name).value);
+    });
+
+    s.m = s.camber / 100;
+    s.p = s.position / 100;
+    s.t = s.thickness / 100;
+    s.c = s.chord / 1000;
+
+    s.code =
+        String(s.camber) +
+        String(s.camber === 0 ? 0 : s.position / 10) +
+        String(s.thickness).padStart(2,"0");
+
+    return s;
+}
+
+// UPDATE DASHBOARD
+
+function update() {
+
+    $("copy-panel").hidden=true;
+    state = readState();
+
+    state.alpha0 = zeroLiftAngle(state);
+
+    geometry = generateGeometry(state);
+
+    result = calculate(state);
+
+    const valid = $("span").validity.valid && $("age").validity.valid;
+    result.volume = sectionArea(geometry) * state.chord ** 2 * Number($("span").value) / 1000;
+    result.mass = result.volume * Number($("material").value) / 1000;
+    $("solid").textContent = valid
+        ? result.volume.toFixed(1) + " cm³ · " + result.mass.toFixed(1) + " g"
+        : "Enter a span of 1–10,000 mm and a nonnegative age.";
+    $("export-results").disabled = !valid;
+
+    $("alpha-out").textContent = state.alpha+"°";
+    $("speed-out").textContent = state.speed+" m/s";
+    $("camber-out").textContent = state.camber+"%";
+    $("position-out").textContent = state.position+"%";
+    $("thickness-out").textContent = state.thickness+"%";
+    $("chord-out").textContent = state.chord+" mm";
+
+    $("position").disabled = state.camber === 0;
+
+    $("airfoil-label").textContent =
+        "NACA "+state.code;
+
+    $("cl").textContent = result.cl.toFixed(3);
+    $("cd").textContent = result.cd.toFixed(4);
+
+    $("re").textContent =
+        Math.round(result.re).toLocaleString("en-US");
+
+    $("q").textContent = result.q.toFixed(1)+" Pa";
+
+    $("lift").textContent =
+        result.lift.toFixed(2)+" N/m";
+
+    $("drag").textContent =
+        result.drag.toFixed(2)+" N/m";
+
+    $("ratio").textContent =
+        result.ratio.toFixed(2);
+
+    $("zero-lift").textContent =
+        (state.alpha0*180/Math.PI).toFixed(2)+"°";
+
+    $("regime").textContent =
+        result.stalled ? "Post-stall*" : "Attached*";
+
+    $("warning").hidden = !result.stalled;
+
+    drawFlow();
+    drawGraph("lift-graph","cl");
+    drawGraph("drag-graph","cd");
+}
+
+function drawFlow(){
+    const svg=$("flow");
+    const a=state.alpha*Math.PI/180;
+    const points=geometry.upper.concat(geometry.lower.slice().reverse()).map(p=>{
+        const x=(p.x-.5)*408,y=-p.y*408;
+        return [400+x*Math.cos(a)-y*Math.sin(a),190+x*Math.sin(a)+y*Math.cos(a)];
+    });
+    const top=Math.min(...points.map(p=>p[1])),bottom=Math.max(...points.map(p=>p[1]));
+    let lines="";
+    for(let i=1;i<=8;i++) for(const sign of [-1,1]){
+        const y=190+sign*i*21;
+        const gap=(sign<0?190-top:bottom-190)*(1-i/9);
+        const middle=y+sign*gap;
+        const path='M0 '+y+' C160 '+y+' 135 '+middle+' 300 '+middle+' H500 C665 '+middle+' 640 '+y+' 800 '+y;
+        lines+='<path d="'+path+'" stroke="#655643"/><path class="tracer" d="'+path+'" stroke="#edd3a7" stroke-width="2" stroke-dasharray="11 89"/>';
+    }
+    svg.style.setProperty("--period",30/state.speed+"s");
+    svg.innerHTML='<g fill="none">'+lines+'</g><polygon points="'+points.join(" ")+'" fill="#efe5d2" stroke="#d6a664" stroke-width="3"/>'+
+      '<line x1="'+points[160][0]+'" y1="'+points[160][1]+'" x2="'+points[0][0]+'" y2="'+points[0][1]+'" stroke="#72583b" stroke-dasharray="6 4"/>';
+    svg.classList.toggle("still",!moving);
+    $("airfoil-label").textContent="NACA "+state.code+" · "+state.alpha+"° · "+state.speed+" m/s";
+}
+
+function drawGraph(id,key){
+    const values=Array.from({length:201},(_,i)=>coefficients(i/4-25,state)[key]);
+    const lo=key==="cl"?-2:0, hi=Math.max(key==="cl"?2:.1,...values);
+    const x=a=>50+(a+25)*6.8,y=v=>204-178*(v-lo)/(hi-lo);
+    let ticks="";
+    for(let i=0;i<=4;i++){
+        const v=lo+(hi-lo)*i/4;
+        ticks+='<path d="M50 '+y(v)+' H390" stroke="#414141"/><text x="44" y="'+(y(v)+4)+'" text-anchor="end">'+v.toFixed(key==="cl"?1:3)+'</text>';
+    }
+    for(const a of [-20,-10,0,10,20]) ticks+='<text x="'+x(a)+'" y="225" text-anchor="middle">'+a+'°</text>';
+    $(id).innerHTML='<g font-size="13" fill="#eee">'+ticks+'<text x="50" y="16">'+key.toUpperCase()+'</text><text x="220" y="247" text-anchor="middle">Angle of attack</text></g>'+
+      '<polyline fill="none" stroke="#e1b57d" stroke-width="2.5" points="'+values.map((v,i)=>[x(i/4-25),y(v)]).join(" ")+'"/>'+
+      '<circle cx="'+x(state.alpha)+'" cy="'+y(result[key])+'" r="5" fill="white"/>';
+}
+// CSV EXPORTS
+
+function downloadCSV(filename,rows) {
+
+    const csv = rows.map(row => row.join(",")).join("\n");
+
+    $("csv").value=csv;
+    $("receipt").textContent=filename+" ready · "+rows.length+" rows including header";
+    $("copy-panel").hidden=false;
+    const blob = new Blob([csv],{
+        type:"text/csv;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = filename;
+
+    document.body.append(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+$("export-geometry").addEventListener("click",() => {
+
+    const rows = [
+        ["surface","x_over_c","y_over_c","x_mm","y_mm"]
+    ];
+
+    const surfaces = [
+        ["upper",geometry.upper],
+        ["lower",geometry.lower]
+    ];
+
+    surfaces.forEach(([name,points]) => {
+
+        points.forEach(point => {
+
+            rows.push([
+                name,
+                point.x.toFixed(8),
+                point.y.toFixed(8),
+                (point.x*state.chord).toFixed(5),
+                (point.y*state.chord).toFixed(5)
+            ]);
+        });
+    });
+
+    downloadCSV(
+        "NACA-"+state.code+"-geometry.csv",
+        rows
+    );
+});
+
+$("export-results").addEventListener("click",() => {
+
+    downloadCSV(
+        "AeroLab-NACA-"+state.code+"-results.csv",
+        [
+            ["Parameter","Value","Unit"],
+            ["Airfoil",state.code,""],
+            ["Angle of attack",state.alpha,"deg"],
+            ["Airspeed",state.speed,"m/s"],
+            ["Chord",state.chord,"mm"],
+            ["Span",$("span").value,"mm"],
+            ["Material",$("material").selectedOptions[0].textContent.split(" · ")[0],""],
+            ["Density",$("material").value,"kg/m3"],
+            ["Age",$("age").value,"years"],
+            ["Condition",$("condition").value,""],
+            ["Solid volume",result.volume,"cm3"],
+            ["Solid mass",result.mass,"g"],
+            ["Air density",rho,"kg/m3"],
+            ["Dynamic viscosity",mu,"Pa s"],
+            ["Reynolds number",result.re,""],
+            ["Dynamic pressure",result.q,"Pa"],
+            ["Estimated CL",result.cl,""],
+            ["Estimated CD",result.cd,""],
+            ["Estimated lift per span",result.lift,"N/m"],
+            ["Estimated drag per span",result.drag,"N/m"],
+            ["Model","Educational approximation","Not validated"]
+        ]
+    );
+});
+
+// INPUT EVENTS
+for (const id of ["span","material","age","condition"]) {
+    $(id).addEventListener("input",update);
+}
+
+fields.forEach(name => {
+
+    $(name).addEventListener("input",() => {
+
+        if (["camber","position","thickness"].includes(name)) {
+            $("preset").value = "custom";
+        }
+
+        update();
+    });
+});
+
+$("preset").addEventListener("change",() => {
+
+    const code = $("preset").value;
+
+    if (code==="custom") return;
+
+    $("camber").value = Number(code[0]);
+
+    $("position").value =
+        Number(code[1])===0 ? 40 : Number(code[1])*10;
+
+    $("thickness").value = Number(code.slice(2));
+
+    update();
+});
+
+$("reset").addEventListener("click",() => {
+
+    fields.forEach(name => {
+        $(name).value = defaults[name];
+    });
+
+    $("preset").value = "2412";
+    $("material").selectedIndex = 0;
+    $("condition").selectedIndex = 0;
+    $("age").value = 0;
+    $("span").value = 150;
+
+    update();
+});
+
+$("pause").addEventListener("click",() => {
+
+    moving = !moving;
+    $("flow").classList.toggle("still",!moving);
+
+    $("pause").textContent =
+        moving ? "Pause Flow" : "Resume Flow";
+});
+
+$("pause").textContent =
+    moving ? "Pause Flow" : "Resume Flow";
+
+update();
+$("startup").hidden=true;
+</script>
 </body>
 </html>

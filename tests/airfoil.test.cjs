@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const model = {};
-vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../js/airfoil.js'),'utf8'),model);
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../aerolab.html'),'utf8').split('<script id="model">')[1].split('</script>')[0],model);
 const {generateGeometry, sectionArea, zeroLiftAngle, calculate} = model;
 const base = {m:0.02, p:0.4, t:0.12, c:0.2, speed:30, alpha:5};
 base.alpha0 = zeroLiftAngle(base);
