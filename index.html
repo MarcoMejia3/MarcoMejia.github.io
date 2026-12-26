@@ -12,7 +12,7 @@ const GITHUB_URL = "https://github.com/MarcoMejia3";
 const TEAM_PHOTOS = [];
 </script>
 
-<link rel="stylesheet" href="css/portfolio.css">
+<link rel="stylesheet" href="css/portfolio.css?v=4">
 
 </head>
 
@@ -25,7 +25,7 @@ const TEAM_PHOTOS = [];
         <div class="nav-links">
             <a href="#projects">Projects</a>
             <a href="robotics.html">Robotics</a>
-            <a href="aerolab.html">AeroLab</a>
+            <a href="aerolab.html?v=22">AeroLab</a>
             <a href="#experience">Experience</a>
             <a href="#skills">Skills</a>
             <a href="#education">Education</a>
@@ -41,27 +41,21 @@ const TEAM_PHOTOS = [];
 <section class="hero">
 
     <div>
-        <p class="eyebrow">
-            Design / Analysis / Innovation
-        </p>
-
-        <h1>Marco Mejía<span>.</span></h1>
-
-        <h2>Incoming Mechanical Engineering Student</h2>
-
-        <p class="scholar">
-            Rice University · Class of 2031 · QuestBridge Scholar
-        </p>
-
+        <p class="eyebrow">Miami, Florida &nbsp; / &nbsp; Mechanical design</p>
+        <h1>Hi, I’m Marco Mejía<span>.</span></h1>
         <p class="hero-description">
-            I design mechanisms for FIRST Robotics Team 7652 and teach
-            teammates to model parts in Fusion 360. My offseason robot
-            brings a swerve drive, intake and shooter into one assembly.
+            My favorite part of robotics is sitting down with a teammate,
+            opening Fusion 360 and figuring out why two parts won’t fit.
+            I lead design for the Miami Beach Bots and teach new members how to model their first parts.
         </p>
-
+        <p class="hero-description">
+            I’m heading to Rice University to study mechanical engineering.
+            I’d love to work with a Miami team on CAD, manufacturing or quality inspection.
+        </p>
+        <p class="scholar">Rice University · Class of 2031 · QuestBridge Scholar</p>
         <div class="buttons">
             <a class="btn btn-primary" href="#projects">
-                Explore Projects ↓
+                See my work ↓
             </a>
 
             <a class="btn" data-link="linkedin" target="_blank"
@@ -74,41 +68,6 @@ const TEAM_PHOTOS = [];
                 GitHub ↗
             </a>
         </div>
-    </div>
-
-    <div class="blueprint">
-
-        <div class="panel-header">
-            <span>FIG. 01</span>
-            <span>WING SECTION</span>
-        </div>
-
-        <div id="wing-view">
-            <canvas id="wing" tabindex="0" aria-label="NACA 2412 wing. Drag or use arrow keys to rotate, plus or minus to zoom."></canvas>
-            <div id="wing-fallback">
-                <svg viewBox="0 0 400 180" role="img" aria-label="Wing section sketch">
-                    <path fill="#aaa8a3" stroke="#e2bf8e" d="M34 122L116 42Q140 16 370 44L288 126Q65 145 34 122Z"/>
-                    <path fill="#464749" stroke="#e2bf8e" d="M34 122Q48 86 288 126Q65 145 34 122Z"/>
-                </svg>
-                NACA 2412 · Profile sketch
-            </div>
-        </div>
-
-        <div class="viewer-controls" hidden>
-            <button class="btn" id="reset-wing">
-                Reset View
-            </button>
-
-            <button class="btn" id="pause-wing">
-                Pause Motion
-            </button>
-        </div>
-
-        <div class="panel-footer">
-            <span>NACA 2412</span>
-            <span>DRAG TO ROTATE</span>
-        </div>
-
     </div>
 
 </section>
@@ -205,7 +164,7 @@ const TEAM_PHOTOS = [];
                 solver.
             </p>
 
-            <a href="aerolab.html" class="btn btn-primary">
+            <a href="aerolab.html?v=22" class="btn btn-primary">
                 Launch AeroLab ↗
             </a>
 
@@ -630,9 +589,7 @@ gallery.hidden = TEAM_PHOTOS.length === 0;
 
 </script>
 
-<!-- Locally rendered wing -->
 
-<script type="module" src="js/wing.js"></script>
 
 </body>
 </html>
