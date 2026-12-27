@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AeroFlight · Marco Mejía</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1260px;padding:0 4vw 55px;background:#141615;color:#f5f0e6;font:16px/1.5 system-ui}
+nav,.row,label{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+nav{padding:20px 0;border-bottom:1px solid #393b37}a{color:inherit;text-decoration:none}a:hover,summary,output,em{color:#f1bc80}
+h1{font:normal clamp(42px,6vw,72px)/1 Georgia;letter-spacing:-.05em;margin:30px 0 12px}p{color:#c5c7c0;margin:8px 0 20px}
+small,h2{font:12px monospace;text-transform:uppercase;letter-spacing:.11em;color:#b8c6bc;margin:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin:20px 0}
+section,aside,details{background:#202321;border:1px solid #3c403c;border-radius:18px;overflow:hidden;min-width:0}
+aside,details,.pad{padding:20px}svg{display:block;width:100%;font:14px monospace}
+#scene{background:#171e20}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 20px}
+strong{display:block;font:22px monospace;margin-top:6px}button,select{border:1px solid #505953;border-radius:9px;padding:11px 14px;font:600 14px system-ui;background:#303632;color:inherit;cursor:pointer}
+button:hover{border-color:#ffc584}button:disabled{opacity:.5;cursor:default}
+#run{background:#f4c28a;color:#211b16;min-width:105px}input{width:100%;accent-color:#edbb80;cursor:pointer;margin:9px 0}
+label{font-size:14px;margin-top:11px}output{font:15px monospace}
+#note{min-height:44px;margin:10px 0;font-size:14px;color:#a6e1c8}
+#rig{max-height:168px}summary{cursor:pointer}details{margin:12px 0}details p{max-width:850px}#log{width:100%;height:140px}
+#trace{margin-top:12px}.strip{border-top:1px solid #404440;padding-top:14px;margin-top:12px}
+#status{color:#abdac7}#pilot{display:flex;gap:8px;flex-wrap:wrap}#pilot button{flex:auto}
+#craft{transition:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffe8bf}
+@media(max-width:920px){main{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.pad,.stats,aside{padding:13px}strong{font-size:18px}small,h2{font-size:11px}#scene text{font-size:20px}nav{font-size:14px}}
+</style>
+<nav><a href="index.html">← Marco Mejía</a><small>Flight lab &nbsp; / &nbsp; 01</small><a href="aerolab.html?v=22">AeroLab ↗</a></nav>
+<h1>AeroFlight<em>.</em></h1>
+<p>Lift off, hold 5 m for three seconds, then land below 1 m/s. Try the guided flight or take control.</p>
+<noscript>Enable JavaScript to run the simulation.</noscript>
+<main>
+<section>
+<div class="row pad"><h2>Vertical flight</h2><span id="status" role="status">Preparing…</span><small id="clock">0.0 s</small></div>
+<svg id="scene" viewBox="0 0 720 370" role="img" aria-label="Quadcopter altitude above a landing pad at dusk">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172832"/><stop offset=".58" stop-color="#6e7471"/><stop offset="1" stop-color="#ffc290"/></linearGradient>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#f5e9ce"/><stop offset=".5" stop-color="#a49c8f"/><stop offset=".52" stop-color="#333c3e"/><stop offset="1" stop-color="#1e2629"/></linearGradient>
+<g id="motor"><rect x="-8" y="-11" width="16" height="16" rx="3" fill="#1d282c" stroke="#acb1a8"/><path d="M-7 -6h14" stroke="#efb46d" stroke-width="3"/><ellipse rx="39" ry="3" cy="-12" fill="#f9f1d9" opacity=".63"/></g>
+<pattern id="grid" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M60 0H0V30" fill="none" stroke="#fff" opacity=".09"/></pattern>
+</defs>
+<rect width="720" height="370" fill="url(#sky)"/><circle cx="565" cy="200" r="44" fill="#ffe1b2" opacity=".83"/>
+<path fill="#555e58" d="M0 245L115 178 160 209 205 196 350 268 468 215 531 238 650 166 720 193V370H0Z"/>
+<path fill="#354342" d="M0 214L95 238 195 284 255 265 426 304 596 233 655 246 720 212V370H0Z"/>
+<path fill="#192828" d="M0 273L193 316 385 328 565 307 720 262V370H0Z"/>
+<rect width="720" height="330" fill="url(#grid)"/>
+<g id="scale" fill="#fff"/><path stroke="#ffdb99" stroke-dasharray="7 7" d="M78 180H697"/>
+<rect x="555" y="148" width="143" height="27" rx="5" fill="#202827"/><text x="626" y="168" text-anchor="middle" fill="#ffe2b0">5 m TARGET</text>
+<ellipse cx="360" cy="330" rx="120" ry="12" fill="#50605a" stroke="#f6c286" stroke-width="2"/>
+<ellipse id="shadow" cx="360" cy="330" rx="61" ry="6" fill="#101718"/>
+<g id="craft" transform="translate(360 310)">
+<path d="M-15 5L-24 19H-34M15 5L24 19H34M-70 -2L0 3 70 -2" stroke="#192327" stroke-width="5" fill="none"/>
+<use href="#motor" x="-70"/><use href="#motor" x="70"/>
+<rect x="-29" y="-13" width="58" height="23" rx="9" fill="url(#metal)"/>
+<rect x="-13" y="-8" width="26" height="11" rx="4" fill="#192526"/><circle r="4" cy="-3" fill="#9af1d4"/>
+</g></svg>
+<div class="stats">
+<div><small>Altitude</small><strong id="height"></strong></div><div><small>Climb rate</small><strong id="speed"></strong></div>
+<div><small>Thrust</small><strong id="force"></strong></div><div><small>Hold time</small><strong id="hold"></strong></div>
+</div>
+<div class="pad">
+<div id="pilot"><button id="run">Start flight</button><button id="mode">Fly manually</button><button id="reset">Reset flight</button><button id="export">Export CSV</button></div>
+<label for="power">Thrust command <output id="command"></output></label>
+<input id="power" type="range" min="0" max="100" step=".1" value="0" disabled>
+<div id="note">Loading controls…</div>
+<div class="row strip"><h2>Altitude · last 20 s</h2><small id="peak"></small></div>
+<svg id="trace" viewBox="0 0 600 90" role="img" aria-label="Altitude history, dashed line at five meters">
+<path d="M0 45H600" stroke="#f1bc80" stroke-dasharray="5 5"/><path d="M0 87H600" stroke="#81877e"/>
+<polyline id="line" stroke="#a6e1c8" stroke-width="3" fill="none"/></svg>
+<details hidden id="copy"><summary>Copy flight data</summary><textarea readonly id="log" aria-label="CSV data"></textarea></details>
+</div>
+</section>
+<aside>
+<div class="row"><h2>Airframe</h2><button id="defaults">Defaults</button></div>
+<p>Configure before takeoff. Reset the flight to change the design.</p>
+<label for="payload">Front payload <output id="grams"></output></label><input id="payload" type="range" min="0" max="700" step="10" value="100">
+<label for="battery">Battery position <output id="pos"></output></label><input id="battery" type="range" min="-120" max="120" step="5" value="-40">
+<div class="row strip"><h2>Top view</h2><small>Front ↑</small></div>
+<svg id="rig" viewBox="0 0 300 196" role="img" aria-label="Battery and center of gravity relative to four rotors">
+<defs><g id="rotor"><circle r="27" stroke="#63736d" fill="#2b332f"/><path d="M-21 7Q-6 -5 0 0Q9 6 21 -7Q6 4 0 0Q-8 -6 -21 7" fill="#bbc4bd"/><circle r="6" fill="#efbd85"/></g></defs>
+<path d="M82 30L218 166M82 166L218 30" stroke="#828d87" stroke-width="12"/>
+<use href="#rotor" x="82" y="30"/><use href="#rotor" x="218" y="30"/><use href="#rotor" x="82" y="166"/><use href="#rotor" x="218" y="166"/>
+<rect x="123" y="36" width="54" height="124" rx="14" fill="#101817" stroke="#606b65"/>
+<rect id="load" x="134" y="23" width="32" height="15" rx="3" fill="#efbd85"/>
+<rect id="pack" x="130" width="40" height="33" rx="4" fill="#798a89"/>
+<path d="M40 98H260" stroke="#fff" stroke-dasharray="3 6" opacity=".5"/>
+<g id="cg"><circle r="8" fill="#a6e1c8" stroke="#153c32" stroke-width="3"/><path d="M8 0H107" stroke="#a6e1c8"/><text x="111" y="4" fill="#a6e1c8">CG</text></g>
+</svg>
+<div class="row"><span>Total mass</span><output id="mass"></output></div>
+<div class="row"><span>CG from center</span><output id="offset"></output></div>
+<div class="strip"><h2>Hover demand per motor</h2>
+<p>Each motor can supply 5 N.</p>
+<div class="row">Front pair <output id="front"></output></div>
+<div class="row">Rear pair <output id="rear"></output></div>
+<div class="row">Hover command <output id="hover"></output></div>
+<p id="advice"></p></div>
+</aside></main>
+<details><summary>How the model works</summary>
+<p>The centered frame weighs 650 g. A 300 g battery slides along the centerline and the payload sits 120 mm forward. The center of gravity is the mass-weighted mean position. Positive offsets point forward.</p>
+<p>The front and rear rotor axes sit 130 mm from center. To balance pitch, the front pair carries (1 + CG / 130 mm) / 2 of the thrust. Both sides share equally. Maximum balanced thrust is limited by whichever pair hits 10 N first. The command scales that balanced maximum linearly.</p>
+<p>Every 0.01 s the model updates vertical velocity, then altitude. Acceleration equals (thrust − 0.12 v |v|) / mass − 9.81 in SI units. The guided controller adjusts thrust using height and velocity errors. Hold within 0.25 m of the target at less than 0.25 m/s for three continuous seconds. The vertical test ends at touchdown, 10 m or 60 seconds.</p>
+<p>Illustrative assumptions only. The model assumes instantaneous motors and level attitude. It omits wind, lateral motion, battery depletion and ground effect. The drawing is schematic. This is an educational simulation with no hardware interface.</p></details>
+<script id="physics">
+const dt=.01,g=9.81;
+function design(payload,battery){
+ const mass=(950+payload)/1000;
+ const cg=(payload*120+300*battery)/(mass*1000);
+ const f=(1+cg/130)/2, max=10/Math.max(f,1-f);
+ return {mass,cg,max,front:mass*g*f/2,rear:mass*g*(1-f)/2,hover:100*mass*g/max};
+}
+function initial(){return {ticks:0,h:0,v:0,force:0,hold:0,peak:0,air:false,done:""}}
+function step(s,d,manual){
+ if(s.done)return;
+ const landing=s.hold>=300;
+ const accel=landing?Math.max(-3,Math.min(3,3*(-Math.min(1.6,.4+s.h)-s.v))):3*(5-s.h)-3*s.v;
+ s.force=manual===null?Math.max(0,Math.min(d.max,d.mass*(g+accel))):d.max*manual/100;
+ s.v+=dt*((s.force-.12*s.v*Math.abs(s.v))/d.mass-g);
+ s.h+=dt*s.v;s.ticks++;
+ if(s.h>0)s.air=true;
+ if(s.h<=0){
+   s.h=0;
+   if(s.air)s.done=s.v<=-1?"Hard landing":landing?"Mission complete":"Landed before hover";
+   else s.v=0;
+ }
+ if(s.h>=10)s.done="Altitude limit";
+ if(s.ticks>=6000&&!s.done)s.done="Time limit";
+ if(!landing)s.hold=Math.abs(s.h-5)<=.25&&Math.abs(s.v)<.25?s.hold+1:0;
+ s.peak=Math.max(s.h,s.peak);
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let s,d,running=false,manual=false,rows,last,carry;
+for(let i=0;i<=10;i+=2){
+ const tick=document.createElementNS("http://www.w3.org/2000/svg","text");
+ tick.setAttribute("x",15);tick.setAttribute("y",335-30*i);tick.textContent=i+" m";
+ $("scale").append(tick);
+}
+function sample(){
+ return [s.ticks/100,s.h,s.v,s.force,d.mass,d.cg,+$("payload").value,+$("battery").value,manual?"manual":"guided"];
+}
+function record(){
+ rows.push(sample());
+}
+function configure(){
+ running=false;s=initial();rows=[];carry=0;
+ const p=+$("payload").value,b=+$("battery").value;
+ d=design(p,b);
+ $("power").value=manual?Math.min(100,d.hover+6):0;
+ $("grams").value=p+" g";$("pos").value=b+" mm";
+ $("mass").value=d.mass.toFixed(2)+" kg";$("offset").value=d.cg.toFixed(1)+" mm";
+ $("pack").setAttribute("y",81.5-b*68/130);
+ $("load").style.opacity=p?1:0;
+ $("cg").setAttribute("transform","translate(150 "+(98-d.cg*68/130)+")");
+ for(const id of ["front","rear"])$(id).value=d[id].toFixed(2)+" N each";
+ $("hover").value=d.hover.toFixed(1)+"%";
+ $("advice").textContent=d.hover>=100?"Insufficient thrust. Reduce the payload or move the battery aft.":Math.abs(d.cg)<1?"Balanced. All four motors share the load.":(d.cg>0?"Front":"Rear")+" motors work harder. Slide the battery "+(d.cg>0?"back":"forward")+" to reduce the difference.";
+ $("copy").hidden=true;
+ record();render();
+}
+function render(){
+ const locked=s.ticks>0||running,blocked=d.hover>=100;
+ for(const id of ["battery","payload","defaults","mode"])$(id).disabled=locked;
+ $("status").textContent=s.done||(blocked?"Overloaded":!running?locked?"Paused":"Ready":s.hold>=300?"Return to pad":s.hold?"Holding":"In flight");
+ $("run").disabled=blocked||!!s.done;$("run").textContent=running?"Pause":locked?"Resume":"Start flight";
+ $("mode").textContent=manual?"Use guided flight":"Fly manually";
+ $("power").disabled=!manual||!!s.done;
+ if(!manual)$("power").value=s.force/d.max*100;
+ $("command").value=(+$("power").value).toFixed(1)+"%";
+ $("clock").textContent=(s.ticks/100).toFixed(1)+" s";
+ $("height").textContent=s.h.toFixed(2)+" m";$("speed").textContent=s.v.toFixed(2)+" m/s";
+ $("force").textContent=s.force.toFixed(2)+" N";$("hold").textContent=(s.hold/100).toFixed(2)+" s";
+ $("peak").textContent="Peak "+s.peak.toFixed(2)+" m";
+ $("craft").setAttribute("transform","translate(360 "+(310-s.h*30)+")");
+ $("shadow").style.opacity=.85-.07*s.h;
+ $("note").textContent=blocked?"This design cannot take off. Reduce motor demand.":s.done?"Final readings frozen. Export your run or reset to try again.":manual?"Hover near "+d.hover.toFixed(1)+"%. Reduce thrust before reaching 5 m, then brake the descent with a little extra thrust.":"Guided flight handles takeoff, hover and landing. Watch the thrust change as the drone slows.";
+ const start=Math.max(0,s.ticks/100-20);
+ $("line").setAttribute("points",rows.slice(-201).map(r=>[(r[0]-start)*30,87-r[1]*8.4].join(",")).join(" "));
+ $("export").disabled=!s.ticks;
+}
+function frame(now){
+ if(!running)return;
+ carry+=Math.min(.2,(now-last)/1000);last=now;
+ while(carry>=dt&&!s.done){
+  step(s,d,manual?+$("power").value:null);carry-=dt;
+  if(s.ticks%10===0||s.done)record();
+ }
+ if(s.done)running=false;
+ render();
+ if(running)raf=requestAnimationFrame(frame);
+}
+let raf;
+function toggle(){
+ running=!running;last=performance.now();
+ if(running)raf=requestAnimationFrame(frame);
+ else cancelAnimationFrame(raf);
+ render();
+}
+$("run").onclick=toggle;
+$("mode").onclick=()=>{manual=!manual;configure()};
+$("power").oninput=render;
+$("reset").onclick=()=>{cancelAnimationFrame(raf);configure()};
+$("defaults").onclick=()=>{$("payload").value=100;$("battery").value=-40;configure()};
+$("payload").oninput=$("battery").oninput=configure;
+document.onvisibilitychange=()=>{if(document.hidden&&running)toggle()};
+$("export").onclick=()=>{
+ if(running)toggle();
+ const header="seconds,height_m,velocity_m_s,thrust_N,mass_kg,cg_mm,payload_g,battery_mm,mode";
+ const samples=rows[rows.length-1][0]===s.ticks/100?rows:rows.concat([sample()]);
+ const csv=[header,...samples.map(row=>row.join(","))].join("\n");
+ $("copy").hidden=false;$("log").value=csv;
+ const a=document.createElement("a");
+ a.download="AeroFlight-"+s.ticks+".csv";a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+configure();
+</script></html>
