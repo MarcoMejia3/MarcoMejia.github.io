@@ -24,14 +24,19 @@ label{font-size:14px;margin-top:11px}output{font:15px monospace}
 #craft{transition:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffe8bf}
 @media(max-width:920px){main{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.pad,.stats,aside{padding:13px}strong{font-size:18px}small,h2{font-size:11px}#scene text{font-size:20px}nav{font-size:14px}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#orbit,#map{background:radial-gradient(ellipse,#31413e,#131c1a);border-radius:12px}
+#orbit{cursor:grab;touch-action:none}#orbit:active{cursor:grabbing}
+#map{max-height:220px;margin:12px 0}
+@media(max-width:720px){.split{grid-template-columns:1fr;gap:10px}}
 </style>
-<nav><a href="index.html">← Marco Mejía</a><small>Flight lab &nbsp; / &nbsp; 01</small><a href="aerolab.html?v=22">AeroLab ↗</a></nav>
+<nav><a href="index.html">← Marco Mejía</a><small>Flight lab &nbsp; / &nbsp; 02</small><a href="aerolab.html?v=22">AeroLab ↗</a></nav>
 <h1>AeroFlight<em>.</em></h1>
-<p>Lift off, hold 5 m for three seconds, then land below 1 m/s. Try the guided flight or take control.</p>
+<p>Hold 5 m for three seconds, then land within 2 m of launch below 1 m/s total speed. Try the guided flight or take control.</p>
 <noscript>Enable JavaScript to run the simulation.</noscript>
 <main>
 <section>
-<div class="row pad"><h2>Vertical flight</h2><span id="status" role="status">Preparing…</span><small id="clock">0.0 s</small></div>
+<div class="row pad"><h2>Altitude view</h2><span id="status" role="status">Preparing…</span><small id="clock">0.0 s</small></div>
 <svg id="scene" viewBox="0 0 720 370" role="img" aria-label="Quadcopter altitude above a landing pad at dusk">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172832"/><stop offset=".58" stop-color="#6e7471"/><stop offset="1" stop-color="#ffc290"/></linearGradient>
@@ -88,18 +93,47 @@ label{font-size:14px;margin-top:11px}output{font:15px monospace}
 </svg>
 <div class="row"><span>Total mass</span><output id="mass"></output></div>
 <div class="row"><span>CG from center</span><output id="offset"></output></div>
-<div class="strip"><h2>Hover demand per motor</h2>
+<div class="strip"><h2>Level hover per motor</h2>
 <p>Each motor can supply 5 N.</p>
 <div class="row">Front pair <output id="front"></output></div>
 <div class="row">Rear pair <output id="rear"></output></div>
-<div class="row">Hover command <output id="hover"></output></div>
+<div class="row">Hover at current tilt <output id="hover"></output></div>
 <p id="advice"></p></div>
-</aside></main>
+<div class="strip"><h2>Energy estimate · 40 Wh</h2>
+<div class="stats" style="grid-template-columns:1fr 1fr;padding:12px 0">
+<div><small>Remaining</small><strong id="energy"></strong></div><div><small>Draw</small><strong id="watts"></strong></div>
+<div><small>Level hover</small><strong id="endurance"></strong></div><div><small>Ground speed</small><strong id="ground"></strong></div>
+</div></div></aside></main><section class="pad" style="margin-bottom:16px">
+<div class="row"><h2>Attitude &amp; drift</h2><button id="level">Level &amp; calm</button></div>
+<p>Try a 4 m/s crosswind. Guided flight holds altitude only. Adjust roll to push back against drift.</p>
+<div class="split">
+<div>
+<svg viewBox="0 0 400 246" id="orbit" aria-label="Three-dimensional airframe. Drag to rotate or use the arrow keys." tabindex="0" role="img"></svg>
+<div class="row"><small>Drag to orbit · Gold front</small><button id="view">Reset view</button></div>
+</div>
+<div id="controls">
+<label for="wind">Wind toward east <output id="windVal"></output></label><input type="range" id="wind" min="-8" max="8" step=".5" value="0">
+<label for="roll">Roll right <output id="rollVal"></output></label><input type="range" id="roll" min="-20" max="20" value="0">
+<label for="pitch">Pitch forward <output id="pitchVal"></output></label><input type="range" id="pitch" min="-20" max="20" value="0">
+<label for="yaw">Heading clockwise from north <output id="yawVal"></output></label><input type="range" id="yaw" min="-180" max="180" step="5" value="0">
+</div>
+</div>
+<div class="row strip"><h2>Ground track · North up</h2><output id="distance"></output></div>
+<svg id="map" viewBox="0 0 600 140" role="img" aria-label="Horizontal path from takeoff, scaled to fit">
+<path d="M300 0V140M0 70H600" stroke="#64716b" stroke-dasharray="4 4"/>
+<circle cx="300" cy="70" r="7" stroke="#ffc584" fill="none"/>
+<polyline id="trail" fill="none" stroke="#a6e1c8" stroke-width="2"/>
+<circle id="here" r="4" fill="white"/>
+</svg>
+<div class="row"><small id="extent"></small><output id="drift"></output></div>
+</section>
+
 <details><summary>How the model works</summary>
 <p>The centered frame weighs 650 g. A 300 g battery slides along the centerline and the payload sits 120 mm forward. The center of gravity is the mass-weighted mean position. Positive offsets point forward.</p>
 <p>The front and rear rotor axes sit 130 mm from center. To balance pitch, the front pair carries (1 + CG / 130 mm) / 2 of the thrust. Both sides share equally. Maximum balanced thrust is limited by whichever pair hits 10 N first. The command scales that balanced maximum linearly.</p>
-<p>Every 0.01 s the model updates vertical velocity, then altitude. Acceleration equals (thrust − 0.12 v |v|) / mass − 9.81 in SI units. The guided controller adjusts thrust using height and velocity errors. Hold within 0.25 m of the target at less than 0.25 m/s for three continuous seconds. The vertical test ends at touchdown, 10 m or 60 seconds.</p>
-<p>Illustrative assumptions only. The model assumes instantaneous motors and level attitude. It omits wind, lateral motion, battery depletion and ground effect. The drawing is schematic. This is an educational simulation with no hardware interface.</p></details>
+<p>Every 0.01 s the model updates vertical velocity, then altitude. Acceleration equals (vertical thrust − 0.12 v |v|) / mass − 9.81 in SI units. The guided controller adjusts thrust using height and velocity errors and compensates for tilt up to the thrust limit. Hold within 0.25 m of the target at less than 0.25 m/s for three continuous seconds. The vertical test ends at touchdown, 10 m or 60 seconds.</p>
+<p>Illustrative assumptions only. Attitude sliders set angles instantly. The model rotates the thrust vector and applies horizontal drag of 0.09 times relative airspeed squared against the air-relative motion. Heading zero points north. The altitude view follows the vehicle horizontally. Use the ground track to see drift. The three-second hold checks altitude and vertical speed only. Landing also checks total speed and distance from launch.</p>
+<p>Estimated watts equal 6 plus 15 times the sum of individual rotor thrusts in newtons raised to 1.5. Level hover time divides remaining energy by level hover power. This model omits motor lag, rotational inertia, voltage sag and ground effect. The 3D model is illustrative. This is an educational simulation with no hardware interface.</p></details>
 <script id="physics">
 const dt=.01,g=9.81;
 function design(payload,battery){
@@ -108,18 +142,37 @@ function design(payload,battery){
  const f=(1+cg/130)/2, max=10/Math.max(f,1-f);
  return {mass,cg,max,front:mass*g*f/2,rear:mass*g*(1-f)/2,hover:100*mass*g/max};
 }
-function initial(){return {ticks:0,h:0,v:0,force:0,hold:0,peak:0,air:false,done:""}}
-function step(s,d,manual){
+function initial(){return {ticks:0,x:0,y:0,vx:0,vy:0,radius:0,wh:40,watts:0,h:0,v:0,force:0,hold:0,peak:0,air:false,done:""}}
+function axes({roll=0,pitch=0,yaw=0}){
+ const [r,p,y]=[roll,pitch,yaw].map(a=>a*Math.PI/180);
+ const c=Math.cos,t=Math.sin;
+ const turn=(x,n,h)=>[x*c(y)+n*t(y),n*c(y)-x*t(y),h];
+ return {right:turn(c(r),-t(r)*t(p),-t(r)*c(p)),front:turn(0,c(p),-t(p)),up:turn(t(r),c(r)*t(p),c(r)*c(p))};
+}
+function powerAt(force,d){
+ const share=(1+d.cg/130)/2;
+ return 6+30*((force*share/2)**1.5+(force*(1-share)/2)**1.5);
+}
+function step(s,d,manual,env={}){
  if(s.done)return;
- const landing=s.hold>=300;
+ const {up}=axes(env),landing=s.hold>=300;
  const accel=landing?Math.max(-3,Math.min(3,3*(-Math.min(1.6,.4+s.h)-s.v))):3*(5-s.h)-3*s.v;
- s.force=manual===null?Math.max(0,Math.min(d.max,d.mass*(g+accel))):d.max*manual/100;
- s.v+=dt*((s.force-.12*s.v*Math.abs(s.v))/d.mass-g);
+ s.force=s.wh<=0?0:manual===null?Math.max(0,Math.min(d.max,d.mass*(g+accel)/up[2])):d.max*manual/100;
+ s.watts=s.wh>0?powerAt(s.force,d):0;
+ s.wh=Math.max(0,s.wh-s.watts*dt/3600);
+ s.v+=dt*((s.force*up[2]-.12*s.v*Math.abs(s.v))/d.mass-g);
  s.h+=dt*s.v;s.ticks++;
  if(s.h>0)s.air=true;
+ if(s.air){
+  const rel=s.vx-(env.wind||0),k=.09*Math.hypot(rel,s.vy);
+  s.vx+=dt*(s.force*up[0]-k*rel)/d.mass;
+  s.vy+=dt*(s.force*up[1]-k*s.vy)/d.mass;
+  s.x+=s.vx*dt;s.y+=s.vy*dt;
+  s.radius=Math.max(s.radius,Math.hypot(s.x,s.y));
+ }
  if(s.h<=0){
    s.h=0;
-   if(s.air)s.done=s.v<=-1?"Hard landing":landing?"Mission complete":"Landed before hover";
+   if(s.air)s.done=Math.hypot(s.v,s.vx,s.vy)>=1?"Hard landing":!landing?"Landed before hover":Math.hypot(s.x,s.y)>2?"Off target":"Mission complete";
    else s.v=0;
  }
  if(s.h>=10)s.done="Altitude limit";
@@ -137,8 +190,79 @@ for(let i=0;i<=10;i+=2){
  tick.setAttribute("x",15);tick.setAttribute("y",335-30*i);tick.textContent=i+" m";
  $("scale").append(tick);
 }
+// Orthographic projection of the same body axes used for thrust.
+let az=-.65,el=.53,drag=null;
+function orbit(){
+ const {right,front,up}=axes(env);
+ function project(x,y,z){
+  const [e,n,h]=right.map((r,i)=>x*r+y*front[i]+z*up[i]);
+  const depth=n*Math.cos(az)-e*Math.sin(az);
+  return [200+.48*(e*Math.cos(az)+n*Math.sin(az)),123-.48*(depth*Math.sin(el)+h*Math.cos(el)),depth*Math.cos(el)-h*Math.sin(el)];
+ }
+ const shapes=[];
+ function shape(points,fill,stroke,width=1){
+  const pts=points.map(p=>project(...p));
+  shapes.push({depth:pts.reduce((a,p)=>a+p[2],0)/pts.length,
+    svg:'<polygon points="'+pts.map(p=>p.slice(0,2).join(",")).join(" ")+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linejoin="round"/>'});
+ }
+ function box(x,y,z,w,l,h,color){
+  const ring=t=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[x+a*w/2,y+b*l/2,z+t*h/2]);
+  const a=ring(-1),b=ring(1);
+  shape(a,"#273336","#171e20");
+  shape(b,color,"#171e20");
+  for(let i=0;i<4;i++){const j=(i+1)%4;shape([a[i],a[j],b[j],b[i]],"#586562","#171e20")}
+ }
+ for(const x of [-130,130])for(const y of [-130,130]){
+  const color=y>0?"#f1bc80":"#a6e1c8";
+  shape([[0,0,0],[x,y,0]],"none","#a4aaa3",8);
+  box(x,y,8,29,29,26,color);
+  shape(Array.from({length:36},(_,i)=>[x+55*Math.cos(i*Math.PI/18),y+55*Math.sin(i*Math.PI/18),24]),"#d6ece61a",color);
+ }
+ box(0,0,0,90,145,34,"#ebe3d3");
+ box(0,+$("battery").value,32,50,65,26,"#95a7ab");
+ if(+$("payload").value)box(0,120,-24,64,42,12+(+$("payload").value)/20,"#f1bc80");
+ $("orbit").innerHTML=shapes.sort((a,b)=>b.depth-a.depth).map(o=>o.svg).join("");
+}
+function rotate(dx,dy){
+ az+=dx;el=Math.min(1.5,Math.max(-1.5,el+dy));orbit();
+}
+$("orbit").onpointerdown=e=>{drag=[e.clientX,e.clientY];$("orbit").setPointerCapture(e.pointerId)};
+$("orbit").onpointermove=e=>{
+ if(!drag)return;
+ rotate((e.clientX-drag[0])*.012,(e.clientY-drag[1])*.012);drag=[e.clientX,e.clientY];
+};
+$("orbit").onlostpointercapture=$("orbit").onpointerup=()=>drag=null;
+$("orbit").onkeydown=e=>{
+ const delta={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,.15],ArrowDown:[0,-.15]}[e.key];
+ if(delta){e.preventDefault();rotate(...delta)}
+};
+$("view").onclick=()=>{az=-.65;el=.53;orbit()};
+const env={wind:0,roll:0,pitch:0,yaw:0};
+function controls(){
+ for(const k of Object.keys(env)){
+  env[k]=+$(k).value;
+  $(k+"Val").value=env[k]+(k==="wind"?" m/s":"°");
+ }
+ if(!s.ticks)rows[0]=sample();
+ orbit();render();
+}
+for(const k of Object.keys(env))$(k).oninput=controls;
+$("level").onclick=()=>{for(const k of Object.keys(env))$(k).value=0;controls()};
+function telemetry(){
+ const span=Math.max(5,Math.ceil(s.radius*1.15)),scale=65/span;
+ $("extent").textContent="Vertical range ±"+span+" m";
+ $("here").setAttribute("cx",300+s.x*scale);$("here").setAttribute("cy",70-s.y*scale);
+ $("trail").setAttribute("points",rows.map(r=>[300+r[9]*scale,70-r[10]*scale].join(",")).join(" "));
+ $("distance").value=Math.hypot(s.x,s.y).toFixed(1)+" m from launch";
+ $("drift").value=s.x.toFixed(1)+" m E / "+s.y.toFixed(1)+" m N";
+ $("energy").textContent=(100*s.wh/40).toFixed(2)+"%";
+ $("watts").textContent=s.watts.toFixed(0)+" W";
+ $("endurance").textContent=d.hover>=100?"—":(60*s.wh/powerAt(d.mass*g,d)).toFixed(1)+" min";
+ $("ground").textContent=Math.hypot(s.vx,s.vy).toFixed(1)+" m/s";
+ for(const k of [...Object.keys(env),"level"])$(k).disabled=!!s.done;
+}
 function sample(){
- return [s.ticks/100,s.h,s.v,s.force,d.mass,d.cg,+$("payload").value,+$("battery").value,manual?"manual":"guided"];
+ return [s.ticks/100,s.h,s.v,s.force,d.mass,d.cg,+$("payload").value,+$("battery").value,manual?"manual":"guided",s.x,s.y,s.vx,s.vy,env.wind,env.roll,env.pitch,env.yaw,s.watts,s.wh];
 }
 function record(){
  rows.push(sample());
@@ -154,15 +278,17 @@ function configure(){
  $("load").style.opacity=p?1:0;
  $("cg").setAttribute("transform","translate(150 "+(98-d.cg*68/130)+")");
  for(const id of ["front","rear"])$(id).value=d[id].toFixed(2)+" N each";
- $("hover").value=d.hover.toFixed(1)+"%";
  $("advice").textContent=d.hover>=100?"Insufficient thrust. Reduce the payload or move the battery aft.":Math.abs(d.cg)<1?"Balanced. All four motors share the load.":(d.cg>0?"Front":"Rear")+" motors work harder. Slide the battery "+(d.cg>0?"back":"forward")+" to reduce the difference.";
- $("copy").hidden=true;
- record();render();
+ $("copy").hidden=true;$("log").value="";
+ record();controls();
 }
 function render(){
- const locked=s.ticks>0||running,blocked=d.hover>=100;
+ telemetry();
+ const demand=d.hover/axes(env).up[2];
+ $("hover").value=demand.toFixed(1)+"%";
+ const locked=s.ticks>0||running,blocked=!locked&&demand>=100;
  for(const id of ["battery","payload","defaults","mode"])$(id).disabled=locked;
- $("status").textContent=s.done||(blocked?"Overloaded":!running?locked?"Paused":"Ready":s.hold>=300?"Return to pad":s.hold?"Holding":"In flight");
+ $("status").textContent=s.done||(blocked?"Overloaded":!running?locked?"Paused":"Ready":s.hold>=300?"Descending":s.hold?"Holding":"In flight");
  $("run").disabled=blocked||!!s.done;$("run").textContent=running?"Pause":locked?"Resume":"Start flight";
  $("mode").textContent=manual?"Use guided flight":"Fly manually";
  $("power").disabled=!manual||!!s.done;
@@ -174,7 +300,7 @@ function render(){
  $("peak").textContent="Peak "+s.peak.toFixed(2)+" m";
  $("craft").setAttribute("transform","translate(360 "+(310-s.h*30)+")");
  $("shadow").style.opacity=.85-.07*s.h;
- $("note").textContent=blocked?"This design cannot take off. Reduce motor demand.":s.done?"Final readings frozen. Export your run or reset to try again.":manual?"Hover near "+d.hover.toFixed(1)+"%. Reduce thrust before reaching 5 m, then brake the descent with a little extra thrust.":"Guided flight handles takeoff, hover and landing. Watch the thrust change as the drone slows.";
+ $("note").textContent=blocked?"Cannot lift off. Reduce payload or tilt, or rebalance the battery.":s.done?"Final readings frozen. Export your run or reset to try again.":demand>=100?"Too much tilt for level flight. Reduce roll or pitch.":manual?"Hover near "+demand.toFixed(1)+"%. Reduce thrust before reaching 5 m, then brake the descent with a little extra thrust.":"Guided flight controls altitude. Scroll down to try crosswind and tilt.";
  const start=Math.max(0,s.ticks/100-20);
  $("line").setAttribute("points",rows.slice(-201).map(r=>[(r[0]-start)*30,87-r[1]*8.4].join(",")).join(" "));
  $("export").disabled=!s.ticks;
@@ -183,7 +309,7 @@ function frame(now){
  if(!running)return;
  carry+=Math.min(.2,(now-last)/1000);last=now;
  while(carry>=dt&&!s.done){
-  step(s,d,manual?+$("power").value:null);carry-=dt;
+  step(s,d,manual?+$("power").value:null,env);carry-=dt;
   if(s.ticks%10===0||s.done)record();
  }
  if(s.done)running=false;
@@ -193,7 +319,7 @@ function frame(now){
 let raf;
 function toggle(){
  running=!running;last=performance.now();
- if(running)raf=requestAnimationFrame(frame);
+ if(running){$("copy").hidden=true;raf=requestAnimationFrame(frame)}
  else cancelAnimationFrame(raf);
  render();
 }
@@ -201,12 +327,12 @@ $("run").onclick=toggle;
 $("mode").onclick=()=>{manual=!manual;configure()};
 $("power").oninput=render;
 $("reset").onclick=()=>{cancelAnimationFrame(raf);configure()};
-$("defaults").onclick=()=>{$("payload").value=100;$("battery").value=-40;configure()};
+$("defaults").onclick=()=>{$("level").click();$("payload").value=100;$("battery").value=-40;configure()};
 $("payload").oninput=$("battery").oninput=configure;
 document.onvisibilitychange=()=>{if(document.hidden&&running)toggle()};
 $("export").onclick=()=>{
  if(running)toggle();
- const header="seconds,height_m,velocity_m_s,thrust_N,mass_kg,cg_mm,payload_g,battery_mm,mode";
+ const header="seconds,height_m,velocity_m_s,thrust_N,mass_kg,cg_mm,payload_g,battery_mm,mode,east_m,north_m,east_m_s,north_m_s,wind_east_m_s,roll_deg,pitch_deg,yaw_deg,power_W,energy_Wh";
  const samples=rows[rows.length-1][0]===s.ticks/100?rows:rows.concat([sample()]);
  const csv=[header,...samples.map(row=>row.join(","))].join("\n");
  $("copy").hidden=false;$("log").value=csv;
